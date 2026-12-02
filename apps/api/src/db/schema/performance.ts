@@ -69,6 +69,9 @@ export const conversationMetrics = pgTable(
     // asignado cuando llegó la primera respuesta humana; none = no se puede atribuir.
     attributedUserId: uuid('attributed_user_id'),
     attribution: text('attribution').notNull().default('none'),
+    // Tarea 029 (Métricas comerciales): copia de conversations.inbox y del motivo de la primera derivación.
+    inbox: text('inbox').notNull().default('sales'),
+    handoffReason: text('handoff_reason'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
@@ -90,6 +93,8 @@ export const conversationMetrics = pgTable(
         AND ${t.firstResponseSecondsBusiness} >= 0 AND ${t.handoffResponseSecondsBusiness} >= 0`,
     ),
     check('conversation_metrics_tier_check', sql`${t.leadTierPeak} IN ('hot', 'warm', 'cold')`),
+    check('conversation_metrics_inbox_check', sql`${t.inbox} IN ('sales', 'other')`),
+    check('conversation_metrics_handoff_reason_check', sql`${t.handoffReason} ~ '^[a-z0-9_:]{1,80}$'`),
     check(
       'conversation_metrics_close_outcome_check',
       sql`${t.closeOutcome} IN ('sold', 'not_sold', 'no_response', 'not_a_lead', 'other', 'auto_inactive')`,

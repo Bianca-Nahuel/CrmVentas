@@ -1900,6 +1900,258 @@
           "createdAt"
         ]
       },
+      "SalesMetrics": {
+        "type": "object",
+        "properties": {
+          "timezone": {
+            "type": "string"
+          },
+          "weeks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SalesChannelRef"
+            }
+          },
+          "totals": {
+            "$ref": "#/components/schemas/SalesFunnel"
+          },
+          "otherConversations": {
+            "type": "integer"
+          },
+          "byWeek": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SalesWeek"
+            }
+          },
+          "byChannel": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SalesByChannel"
+            }
+          },
+          "outcomes": {
+            "$ref": "#/components/schemas/SalesOutcomes"
+          },
+          "handoffReasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SalesHandoffReason"
+            }
+          },
+          "topProducts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SalesTopProduct"
+            }
+          }
+        },
+        "required": [
+          "timezone",
+          "weeks",
+          "channels",
+          "totals",
+          "otherConversations",
+          "byWeek",
+          "byChannel",
+          "outcomes",
+          "handoffReasons",
+          "topProducts"
+        ]
+      },
+      "SalesChannelRef": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "phoneNumber"
+        ]
+      },
+      "SalesFunnel": {
+        "type": "object",
+        "properties": {
+          "leads": {
+            "type": "integer"
+          },
+          "qualified": {
+            "type": "integer"
+          },
+          "hot": {
+            "type": "integer"
+          },
+          "handedOff": {
+            "type": "integer"
+          },
+          "sold": {
+            "type": "integer"
+          },
+          "qualifiedPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "hotPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "handedOffPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "conversionPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "leads",
+          "qualified",
+          "hot",
+          "handedOff",
+          "sold",
+          "qualifiedPct",
+          "hotPct",
+          "handedOffPct",
+          "conversionPct"
+        ]
+      },
+      "SalesWeek": {
+        "type": "object",
+        "properties": {
+          "weekStart": {
+            "type": "string",
+            "format": "date"
+          },
+          "funnel": {
+            "$ref": "#/components/schemas/SalesFunnel"
+          }
+        },
+        "required": [
+          "weekStart",
+          "funnel"
+        ]
+      },
+      "SalesByChannel": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "funnel": {
+            "$ref": "#/components/schemas/SalesFunnel"
+          }
+        },
+        "required": [
+          "channelId",
+          "funnel"
+        ]
+      },
+      "SalesOutcomes": {
+        "type": "object",
+        "properties": {
+          "closed": {
+            "type": "integer"
+          },
+          "open": {
+            "type": "integer"
+          },
+          "sold": {
+            "type": "integer"
+          },
+          "not_sold": {
+            "type": "integer"
+          },
+          "no_response": {
+            "type": "integer"
+          },
+          "not_a_lead": {
+            "type": "integer"
+          },
+          "other": {
+            "type": "integer"
+          },
+          "auto_inactive": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "closed",
+          "open",
+          "sold",
+          "not_sold",
+          "no_response",
+          "not_a_lead",
+          "other",
+          "auto_inactive"
+        ]
+      },
+      "SalesHandoffReason": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reason",
+          "count"
+        ]
+      },
+      "SalesTopProduct": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conversations": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sku",
+          "name",
+          "conversations"
+        ]
+      },
       "TenantUsage": {
         "type": "object",
         "properties": {
@@ -6302,6 +6554,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReviewDigestList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics/sales": {
+      "get": {
+        "operationId": "getSalesMetrics",
+        "tags": [
+          "panel"
+        ],
+        "summary": "Embudo de ventas: leads, calificados, calientes, derivados y ventas por semana y número",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "4",
+                "8",
+                "12",
+                "26"
+              ]
+            },
+            "required": false,
+            "name": "weeks",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "channelId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesMetrics"
                 }
               }
             }

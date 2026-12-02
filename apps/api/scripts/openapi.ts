@@ -10,6 +10,7 @@ import { catalogAdminRoutes } from '../src/catalog/catalog-admin.contracts.js';
 import type { ApiRoute } from '../src/http/api-route.js';
 import { channelRoutes } from '../src/inbox/channels.contracts.js';
 import { inboxRoutes } from '../src/inbox/inbox.contracts.js';
+import { metricsRoutes } from '../src/metrics/metrics.contracts.js';
 import { performanceRoutes } from '../src/performance/performance.contracts.js';
 import { usageRoutes } from '../src/ai/billing/usage.contracts.js';
 import { eventsRoute } from '../src/realtime/events.contracts.js';
@@ -19,6 +20,7 @@ const ROUTES: ApiRoute[] = [
   ...inboxRoutes,
   ...channelRoutes,
   ...performanceRoutes,
+  ...metricsRoutes,
   ...usageRoutes,
   ...catalogAdminRoutes,
   ...agentConfigRoutes,

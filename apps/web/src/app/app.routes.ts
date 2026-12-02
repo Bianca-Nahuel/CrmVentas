@@ -5,8 +5,8 @@ import { DEV_ROUTES } from './dev/dev.routes';
 import { Shell } from './pages/layout/shell';
 
 // Secciones que ya tienen su pantalla: las de la bandeja (tareas 014 y 011) en un mismo módulo lazy (ver
-// inbox.routes.ts), Rendimiento (026) en el suyo, Catálogo y Configuración del agente (027) y Consumo (028)
-// en los suyos.
+// inbox.routes.ts), Rendimiento (026) en el suyo, Catálogo y Configuración del agente (027) y Consumo (028) y
+// Métricas (029) en los suyos.
 // El resto muestra "próximamente".
 const SECTIONS: Record<string, Pick<Route, 'loadChildren'>> = {
   leads: { loadChildren: () => import('./pages/inbox.routes').then((m) => m.LEADS_ROUTES) },
@@ -16,6 +16,7 @@ const SECTIONS: Record<string, Pick<Route, 'loadChildren'>> = {
   catalogo: { loadChildren: () => import('./pages/catalog.routes').then((m) => m.CATALOG_ROUTES) },
   agente: { loadChildren: () => import('./pages/agent.routes').then((m) => m.AGENT_ROUTES) },
   consumo: { loadChildren: () => import('./pages/usage.routes').then((m) => m.USAGE_ROUTES) },
+  metricas: { loadChildren: () => import('./pages/metrics.routes').then((m) => m.METRICS_ROUTES) },
 };
 const comingSoon = () => import('./pages/coming-soon/coming-soon-page').then((m) => m.ComingSoonPage);
 

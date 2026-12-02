@@ -1,7 +1,8 @@
 // Métricas por conversación (tarea 026). Una función y no un servicio: la llaman, dentro de su propia
 // transacción, el worker de entrada (entrantes y ecos), el de salida (mensajes enviados), el de la IA (al
 // derivar), el cierre y el backfill. Recalcula todo desde messages y conversations (idempotente), así un
-// orden distinto de los trabajos no deja la fila desfasada.
+// orden distinto de los trabajos no deja la fila desfasada. La bandeja y el motivo de la derivación (tarea 029)
+// van acá para las Métricas comerciales: el viewer lee esta tabla, no conversations.
 import { tenantConfigSchema, type TenantConfig } from '@ventas/shared';
 import { sql } from 'drizzle-orm';
 import { businessSecondsBetween } from '../ai/reply/business-hours.js';
@@ -34,6 +35,8 @@ type Row = {
   human_without_user: boolean;
   human_reply_weeks: string[];
   single_seller_id: string | null;
+  inbox: string;
+  handoff_reason: string | null;
 };
 
 /** Nivel máximo: lead_score_peak con los umbrales de la config (el mismo criterio que lead_tier). */
@@ -72,7 +75,9 @@ export function attributionFor(row: {
 
 export async function refreshConversationMetrics(tx: AppTx, conversationId: string): Promise<void> {
   const result = await tx.execute<Row>(sql`
-    SELECT c.tenant_id, c.channel_id, c.created_at, c.handed_off_at AS conversation_handed_off_at,
+    SELECT c.tenant_id, c.channel_id, c.created_at, c.handed_off_at AS conversation_handed_off_at, c.inbox,
+      -- El motivo de la primera derivación, como handed_off_at (reactivar la IA no lo borra de las métricas).
+      COALESCE(prev.handoff_reason, c.handoff_reason) AS handoff_reason,
       c.lead_score_peak, c.closed_at, c.close_outcome, t.timezone,
       (SELECT tc.config FROM tenant_configs tc WHERE tc.tenant_id = c.tenant_id
         ORDER BY tc.version DESC LIMIT 1) AS config,
@@ -150,13 +155,14 @@ export async function refreshConversationMetrics(tx: AppTx, conversationId: stri
       first_human_reply_at, handed_off_at, first_human_reply_after_handoff_at, first_response_seconds_business,
       handoff_response_seconds_business, human_messages_count, ai_messages_count, inbound_count,
       human_participated, human_reply_weeks, unanswered, lead_tier_peak, closed_at, close_outcome,
-      attributed_user_id, attribution)
+      attributed_user_id, attribution, inbox, handoff_reason)
     VALUES (${conversationId}, ${row.tenant_id}, ${row.channel_id}, ${values.openedAt}, ${values.firstInboundAt},
       ${values.firstHumanReplyAt}, ${values.handedOffAt}, ${values.afterHandoff}, ${values.firstResponse},
       ${values.handoffResponse}, ${row.human_count}, ${row.ai_count}, ${row.inbound_count},
       ${row.human_count > 0}, ${sql.param(row.human_reply_weeks)}::date[], ${handedOffAt !== null && values.afterHandoff === null},
       ${values.tier},
-      ${row.closed_at}, ${row.close_outcome}, ${userId}, ${attribution})
+      ${row.closed_at}, ${row.close_outcome}, ${userId}, ${attribution}, ${row.inbox},
+      ${handedOffAt ? row.handoff_reason : null})
     ON CONFLICT (conversation_id) DO UPDATE SET
       opened_at = excluded.opened_at,
       first_inbound_at = excluded.first_inbound_at,
@@ -175,6 +181,8 @@ export async function refreshConversationMetrics(tx: AppTx, conversationId: stri
       closed_at = excluded.closed_at,
       close_outcome = excluded.close_outcome,
       attributed_user_id = excluded.attributed_user_id,
-      attribution = excluded.attribution
+      attribution = excluded.attribution,
+      inbox = excluded.inbox,
+      handoff_reason = excluded.handoff_reason
   `);
 }

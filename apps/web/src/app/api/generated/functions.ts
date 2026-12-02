@@ -47,6 +47,8 @@ export type { DisputeReview$Params as DisputeReview$Params } from './fn/panel/di
 export { disputeReview as disputeReview } from './fn/panel/dispute-review';
 export type { ListReviewDigests$Params as ListReviewDigests$Params } from './fn/panel/list-review-digests';
 export { listReviewDigests as listReviewDigests } from './fn/panel/list-review-digests';
+export type { GetSalesMetrics$Params as GetSalesMetrics$Params } from './fn/panel/get-sales-metrics';
+export { getSalesMetrics as getSalesMetrics } from './fn/panel/get-sales-metrics';
 export type { GetUsage$Params as GetUsage$Params } from './fn/panel/get-usage';
 export { getUsage as getUsage } from './fn/panel/get-usage';
 export type { ListCatalogImports$Params as ListCatalogImports$Params } from './fn/panel/list-catalog-imports';
