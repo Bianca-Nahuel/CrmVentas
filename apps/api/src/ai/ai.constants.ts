@@ -14,9 +14,12 @@ export const AI_REPLY_RENDERED_MAX_CHARS = 900;
 
 /**
  * Tokens de salida del modelo: señales + extracción + respuesta + resumen (~600) más el razonamiento, que
- * cuenta contra este tope. Con 900 los evals dieron respuestas cortadas (finish_reason length).
+ * cuenta contra este tope. Con 900 los evals dieron respuestas cortadas (finish_reason length), y con 3.000
+ * también en producción (2026-12-02): DeepSeek V4.1 Flash con razonamiento "low" pasó los 3.700 tokens en un
+ * turno con catálogo y la respuesta se cortó (truncated → derivación sin contestar). Lo que no se usa no se
+ * cobra; solo sube la reserva de créditos de cada turno.
  */
-export const AI_MAX_OUTPUT_TOKENS = 3_000;
+export const AI_MAX_OUTPUT_TOKENS = 8_000;
 
 /** Timeout de cada llamada HTTP al modelo y de un turno completo con herramientas. */
 export const LLM_CALL_TIMEOUT_MS = 30_000;
