@@ -219,12 +219,17 @@ const DESKTOP = '(min-width: 1024px)';
                 @if (c.extractedData.length) {
                   <div>
                     <p class="font-semibold text-muted">Datos obtenidos</p>
-                    <dl class="mt-1 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr] xl:grid-cols-1">
+                    <!-- Una tarjetita por dato: el valor en grande (la palabra clave) y el nombre del dato arriba. -->
+                    <ul class="mt-1.5 flex flex-wrap gap-2" data-testid="extracted-data">
                       @for (item of c.extractedData; track item.key) {
-                        <dt class="text-muted xl:mt-1">{{ item.label ?? item.key }}</dt>
-                        <dd class="break-words text-text">{{ item.value }}</dd>
+                        <li
+                          class="flex max-w-full min-w-0 flex-col rounded-md border border-border bg-surface-2 px-2.5 py-1.5"
+                        >
+                          <span class="text-xs leading-tight text-muted">{{ item.label ?? item.key }}</span>
+                          <span class="font-semibold break-words text-text">{{ item.value }}</span>
+                        </li>
                       }
-                    </dl>
+                    </ul>
                   </div>
                 }
               </div>

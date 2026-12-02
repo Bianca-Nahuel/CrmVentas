@@ -28,9 +28,9 @@ services:
       start_period: 10s
 
   waha:
-    # Versión fija (2026.8.1, variante latest = engines NOWEB/GOWS/WEBJS). Antes de subirla, revisar el
+    # Versión fija (2026.11.1, variante latest = engines NOWEB/GOWS/WEBJS). Antes de subirla, revisar el
     # formato de los webhooks contra apps/api/src/whatsapp/providers/waha/ y sus fixtures.
-    image: devlikeapro/waha:latest-2026.8.1
+    image: devlikeapro/waha:latest-2026.11.1
     restart: unless-stopped
     environment:
       WHATSAPP_DEFAULT_ENGINE: NOWEB
