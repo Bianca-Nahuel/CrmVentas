@@ -204,6 +204,27 @@
       "when": 1793640801695,
       "tag": "0028_purga_vistas_previas",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796184385815,
+      "tag": "0029_creditos_ia",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796184398182,
+      "tag": "0030_creditos_ia_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796185554765,
+      "tag": "0031_creditos_ia_indice",
+      "breakpoints": true
     }
   ]
 }

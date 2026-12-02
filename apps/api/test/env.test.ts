@@ -102,7 +102,20 @@ describe('parseEnv', () => {
 
     it('con AI_ENABLED=true la clave es obligatoria', () => {
       expect(() => parseEnv({ ...BASE, AI_ENABLED: 'true' })).toThrow(/OPENROUTER_API_KEY/);
-      expect(parseEnv({ ...BASE, AI_ENABLED: 'true', OPENROUTER_API_KEY: KEY }).AI_ENABLED).toBe(true);
+      expect(
+        parseEnv({ ...BASE, AI_ENABLED: 'true', OPENROUTER_API_KEY: KEY, AI_PLATFORM_DAILY_USD_CAP: '20' })
+          .AI_ENABLED,
+      ).toBe(true);
+    });
+
+    it('con AI_ENABLED=true el tope diario de la plataforma es obligatorio (tarea 008); vacío no cuenta', () => {
+      const ai = { ...BASE, AI_ENABLED: 'true', OPENROUTER_API_KEY: KEY };
+      expect(() => parseEnv(ai)).toThrow(/AI_PLATFORM_DAILY_USD_CAP/);
+      expect(() => parseEnv({ ...ai, AI_PLATFORM_DAILY_USD_CAP: '' })).toThrow(/AI_PLATFORM_DAILY_USD_CAP/);
+      expect(() => parseEnv({ ...ai, AI_PLATFORM_DAILY_USD_CAP: '-1' })).toThrow(/AI_PLATFORM_DAILY_USD_CAP/);
+      expect(parseEnv({ ...ai, AI_PLATFORM_DAILY_USD_CAP: '20' }).AI_PLATFORM_DAILY_USD_CAP).toBe(20);
+      // Con la IA apagada no hace falta.
+      expect(parseEnv({ ...BASE, AI_PLATFORM_DAILY_USD_CAP: '' }).AI_PLATFORM_DAILY_USD_CAP).toBeUndefined();
     });
 
     it('rechaza una clave con otro formato sin mostrarla, y un modelo fuera de la lista', () => {

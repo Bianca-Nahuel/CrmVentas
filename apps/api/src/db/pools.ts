@@ -2,6 +2,7 @@ import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import { aiSchema } from './schema/ai.js';
 import { authSchema } from './schema/auth.js';
+import { billingSchema } from './schema/billing.js';
 import { catalogSchema } from './schema/catalog.js';
 import { inboxSchema } from './schema/inbox.js';
 import { messagingSchema } from './schema/messaging.js';
@@ -14,6 +15,7 @@ const appSchema = {
   ...catalogSchema,
   ...inboxSchema,
   ...performanceSchema,
+  ...billingSchema,
 };
 
 export type AppDb = NodePgDatabase<typeof appSchema>;

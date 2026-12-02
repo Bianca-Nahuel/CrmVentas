@@ -5,7 +5,9 @@
 // conversación y dos mensajes por empresa) van por el pool de ventas_app con app.tenant_id, como lo
 // hará el webhook. Cerámicos suma un segundo número, leads de demo para la bandeja y multi@ asignado al
 // número principal (tarea 014), leads para responder desde el panel con la sucursal pausada (tarea 024) y
-// seis semanas de historial con métricas y revisiones de calidad (tarea 026).
+// seis semanas de historial con métricas y revisiones de calidad (tarea 026). Las dos empresas arrancan en
+// modo platform con SEED_MONTHLY_CREDITS créditos por mes (tarea 008), cargados como ventas_owner
+// (DATABASE_URL_MIGRATIONS), igual que npm run admin:billing; si ya tienen configuración, no se toca.
 // Es idempotente.
 //
 // Credenciales y números SOLO de desarrollo (dominio reservado .test, teléfonos ficticios). Nunca
@@ -22,6 +24,8 @@ loadLocalEnv();
 const { parseEnv } = await import('../src/config/env.js');
 const { createAppDatabase, createAuthDatabase } = await import('../src/db/pools.js');
 const { createAuth } = await import('../src/auth/auth.js');
+const { setBilling } = await import('./lib/billing-admin.js');
+const { default: pg } = await import('pg');
 const { memberships, tenants, users } = await import('../src/db/schema/auth.js');
 const { channels, contacts, conversations, messages, outboundMessages } =
   await import('../src/db/schema/messaging.js');
@@ -689,6 +693,34 @@ async function resetDemoReads(tenantId: string, userIds: string[]) {
   }
 }
 
+const SEED_MONTHLY_CREDITS = '50000';
+
+// Facturación de la IA (tarea 008): sin fila, la IA de la empresa no corre.
+async function ensureBilling(ids: string[]) {
+  const ownerUrl = process.env.DATABASE_URL_MIGRATIONS;
+  if (!ownerUrl || !isLocalHost(ownerUrl)) {
+    console.warn(
+      'Sin DATABASE_URL_MIGRATIONS local: las empresas quedan sin créditos de IA (npm run admin:billing).',
+    );
+    return;
+  }
+  const owner = new pg.Pool({ connectionString: ownerUrl, application_name: 'ventas-seed', max: 1 });
+  try {
+    for (const tenantId of ids) {
+      const existing = await owner.query('SELECT 1 FROM tenant_ai_billing WHERE tenant_id = $1', [tenantId]);
+      if (existing.rowCount) continue;
+      await setBilling(owner, {
+        tenantId,
+        mode: 'platform',
+        monthlyCredits: SEED_MONTHLY_CREDITS,
+        by: 'seed',
+      });
+    }
+  } finally {
+    await owner.end();
+  }
+}
+
 try {
   const userIds = new Map<string, string>();
   for (const user of USERS) userIds.set(user.email, await ensureUser(user.email, user.name));
@@ -721,6 +753,7 @@ try {
   );
   await resetDemoReads(tenantIds.get('ceramicos-demo')!, [...userIds.values()]);
   await ensurePerformanceDemo(tenantIds.get('ceramicos-demo')!);
+  await ensureBilling([...tenantIds.values()]);
 
   console.log(
     `Seed listo: ${tenantIds.size} empresas, ${userIds.size} usuarios, conversaciones de prueba y leads de demo en Cerámicos.`,

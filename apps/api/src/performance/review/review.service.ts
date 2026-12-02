@@ -212,10 +212,10 @@ export class ReviewService {
         return inserted.rows[0]?.id ?? null;
       });
     } catch (error) {
-      await this.budget.settle(call.reservationId, call.costUsd, randomUUID());
+      await this.budget.settle(tenantId, call.reservationId, call.costUsd, randomUUID());
       throw error;
     }
-    await this.budget.settle(call.reservationId, call.costUsd, reviewId ?? randomUUID());
+    await this.budget.settle(tenantId, call.reservationId, call.costUsd, reviewId ?? randomUUID());
     // Otra corrida (el trabajo diario y dev:review a la vez) guardó la misma revisión primero.
     if (!reviewId) return { status: 'skipped', reason: 'up_to_date' };
     // Solo ids y contadores: nunca texto ni citas.
@@ -321,7 +321,7 @@ export class ReviewService {
       `);
       return inserted.rows[0]?.id ?? null;
     });
-    await this.budget.settle(call.reservationId, call.costUsd, id ?? randomUUID());
+    await this.budget.settle(tenantId, call.reservationId, call.costUsd, id ?? randomUUID());
     return id !== null;
   }
 
@@ -393,12 +393,12 @@ export class ReviewService {
     } catch (error) {
       if (error instanceof LlmError) {
         if (error.charged)
-          await this.budget.settle(reservation.reservationId, error.charged.costUsd, randomUUID());
-        else await this.budget.release(reservation.reservationId);
+          await this.budget.settle(tenantId, reservation.reservationId, error.charged.costUsd, randomUUID());
+        else await this.budget.release(tenantId, reservation.reservationId);
         this.logger.warn({ msg: 'review-llm', tenantId, kind: error.kind });
         return { kind: 'error', reason: `llm_${error.kind}` };
       }
-      await this.budget.release(reservation.reservationId);
+      await this.budget.release(tenantId, reservation.reservationId);
       throw error;
     }
   }
