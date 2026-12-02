@@ -204,13 +204,20 @@ describe('endpoints de organización de Better Auth', () => {
     await client.signIn(emails.adminA);
     await client.post('/api/auth/organization/set-active', { organizationId: ids.tenantA });
 
-    // Control: activo, sí puede invitar.
+    // Control: activo, la gestión del equipo por /api/auth está cortada (tarea 030: va por /api/team).
     const invite = await client.post('/api/auth/organization/invite-member', {
       email: `${ctx.prefix}-invitee-ok@example.test`,
       role: 'seller',
       organizationId: ids.tenantA,
     });
-    expect(invite.status).toBe(200);
+    expect(invite.status).toBe(403);
+    expect(invite.body?.code).toBe('USE_TEAM_API');
+    // Una invitación de antes (para probar cancel-invitation más abajo).
+    const pending = await ctx.ownerPool.query<{ id: string }>(
+      `INSERT INTO invitations (tenant_id, email, role, status, expires_at, inviter_id)
+       VALUES ($1, $2, 'seller', 'pending', now() + interval '1 day', $3) RETURNING id`,
+      [ids.tenantA, `${ctx.prefix}-invitee-ok@example.test`, ids.adminA],
+    );
 
     await ctx.ownerPool.query(
       "UPDATE memberships SET status = 'disabled' WHERE tenant_id = $1 AND user_id = $2",
@@ -242,7 +249,7 @@ describe('endpoints de organización de Better Auth', () => {
 
     // Cancelar una invitación que conocía, después de sacar la empresa activa: la empresa sale de la
     // invitación, no del body ni de la sesión.
-    const invitationId = invite.body?.id as string;
+    const invitationId = pending.rows[0]!.id;
     expect((await client.post('/api/auth/organization/set-active', { organizationId: null })).status).toBe(
       200,
     );

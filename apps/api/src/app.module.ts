@@ -10,6 +10,7 @@ import { MeController } from './me/me.controller.js';
 import { OutboundModule } from './messaging/outbound/outbound.module.js';
 import { MetricsModule } from './metrics/metrics.module.js';
 import { PerformanceModule } from './performance/performance.module.js';
+import { TeamModule } from './team/team.module.js';
 import { RealtimeModule } from './realtime/realtime.module.js';
 import { InboundModule } from './whatsapp/inbound/inbound.module.js';
 import { WhatsappModule } from './whatsapp/whatsapp.module.js';
@@ -27,6 +28,7 @@ import { WhatsappModule } from './whatsapp/whatsapp.module.js';
     InboxModule,
     PerformanceModule,
     MetricsModule,
+    TeamModule,
     RealtimeModule,
   ],
   controllers: [HealthController, MeController],

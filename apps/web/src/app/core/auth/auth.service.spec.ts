@@ -18,6 +18,7 @@ export function fakeAuthClient() {
     signIn: { email: vi.fn().mockResolvedValue({ data: {}, error: null }) },
     signOut: vi.fn().mockResolvedValue({ data: {}, error: null }),
     organization: { setActive: vi.fn().mockResolvedValue({ data: {}, error: null }) },
+    changePassword: vi.fn().mockResolvedValue({ data: {}, error: null }),
   };
 }
 

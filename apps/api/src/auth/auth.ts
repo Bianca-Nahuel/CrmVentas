@@ -58,10 +58,31 @@ function readString(source: unknown, key: string): string | undefined {
   return typeof value === 'string' && value.length > 0 ? value : undefined;
 }
 
+// Gestión del equipo (tarea 030): por HTTP solo con /api/team, que aplica las reglas (el admin no crea admins,
+// nadie se toca a sí mismo ni al dueño, la baja cierra sesiones). Estas rutas del plugin solo miran el permiso
+// `member`, que el admin tiene, así que por HTTP se cortan. Desde el servidor (seed, TeamService) siguen
+// andando: esas llamadas no traen request.
+const TEAM_API_ONLY_PATHS = new Set([
+  '/organization/add-member',
+  '/organization/update-member-role',
+  '/organization/remove-member',
+  '/organization/leave',
+  '/organization/invite-member',
+  '/organization/accept-invitation',
+]);
+
+function rejectTeamPaths(ctx: { request?: unknown; path: string }): void {
+  if (ctx.request && TEAM_API_ONLY_PATHS.has(ctx.path)) {
+    throw new APIError('FORBIDDEN', { code: 'USE_TEAM_API', message: 'Se gestiona desde /api/team' });
+  }
+}
+
 // Una membresía desactivada no puede operar sobre su empresa a través de /api/auth/organization/*
 // (invitar, cambiar roles, sacar miembros, editar o borrar la empresa, activarla en la sesión).
 // Los endpoints del plugin no conocen nuestro `status`, así que se corta acá, antes del handler.
-const rejectDisabledMemberships = createAuthMiddleware(async (ctx) => {
+type AuthHookContext = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
+
+async function rejectDisabledMemberships(ctx: AuthHookContext): Promise<void> {
   if (!ctx.path.startsWith('/organization/') || ORG_PATHS_WITHOUT_MEMBERSHIP_CHECK.has(ctx.path)) return;
 
   const session = await getSessionFromCtx(ctx);
@@ -119,6 +140,12 @@ const rejectDisabledMemberships = createAuthMiddleware(async (ctx) => {
       });
     }
   }
+}
+
+// Primero la membresía desactivada (responde MEMBERSHIP_DISABLED), después las rutas que van por /api/team.
+const beforeHooks = createAuthMiddleware(async (ctx) => {
+  await rejectDisabledMemberships(ctx);
+  rejectTeamPaths(ctx);
 });
 
 // Tiempo real (tarea 025): después de cerrar o revocar sesiones, cambiar de empresa o tocar membresías, se
@@ -218,7 +245,7 @@ export function createAuth(env: Env, db: AuthDb) {
     },
 
     disabledPaths: DISABLED_PATHS,
-    hooks: { before: rejectDisabledMemberships, after: realtimeNotices(db) },
+    hooks: { before: beforeHooks, after: realtimeNotices(db) },
 
     plugins: [
       organization({

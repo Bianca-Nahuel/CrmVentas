@@ -23,6 +23,7 @@
     "dev:review": "tsx scripts/review-conversation.ts",
     "admin:billing": "tsx scripts/admin-billing.ts",
     "admin:credits": "tsx scripts/admin-credits.ts",
+    "admin:tenant": "tsx scripts/admin-tenant.ts",
     "ai:usage": "tsx scripts/ai-usage.ts",
     "evals": "tsx scripts/evals.ts",
     "evals:review": "tsx scripts/evals-review.ts",

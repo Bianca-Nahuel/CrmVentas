@@ -1,16 +1,17 @@
 import { CdkMenu, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger } from '@angular/cdk/menu';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { Check, LogOut, Monitor, Moon, Sun, type IconNode } from 'lucide';
+import { RouterLink } from '@angular/router';
+import { Check, KeyRound, LogOut, Monitor, Moon, Sun, type IconNode } from 'lucide';
 import { AuthService } from '../../core/auth/auth.service';
 import { ROLE_LABELS } from '../../core/roles';
 import { Icon } from '../../ui/icon';
 import { ThemeService, type ThemePreference } from '../../ui/theme.service';
 
-/** Menú del usuario: quién es, tema y cerrar sesión. */
+/** Menú del usuario: quién es, tema, cambiar la contraseña y cerrar sesión. */
 @Component({
   selector: 'app-user-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CdkMenuTrigger, CdkMenu, CdkMenuItem, CdkMenuItemRadio, Icon],
+  imports: [CdkMenuTrigger, CdkMenu, CdkMenuItem, CdkMenuItemRadio, Icon, RouterLink],
   template: `
     <button
       type="button"
@@ -53,6 +54,10 @@ import { ThemeService, type ThemePreference } from '../../ui/theme.service';
           }
         </div>
         <div class="menu-separator" role="separator"></div>
+        <a class="menu-item" cdkMenuItem routerLink="/cuenta">
+          <app-icon [icon]="keyIcon" [size]="16" />
+          Cambiar contraseña
+        </a>
         <button type="button" class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="signOut()">
           <app-icon [icon]="logoutIcon" [size]="16" />
           Cerrar sesión
@@ -67,6 +72,7 @@ export class UserMenu {
   protected readonly roleLabels = ROLE_LABELS;
   protected readonly checkIcon = Check;
   protected readonly logoutIcon = LogOut;
+  protected readonly keyIcon = KeyRound;
   protected readonly themeOptions: { value: ThemePreference; label: string; icon: IconNode }[] = [
     { value: 'system', label: 'Como el sistema', icon: Monitor },
     { value: 'light', label: 'Claro', icon: Sun },

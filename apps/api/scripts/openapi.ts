@@ -13,6 +13,7 @@ import { inboxRoutes } from '../src/inbox/inbox.contracts.js';
 import { metricsRoutes } from '../src/metrics/metrics.contracts.js';
 import { performanceRoutes } from '../src/performance/performance.contracts.js';
 import { usageRoutes } from '../src/ai/billing/usage.contracts.js';
+import { teamRoutes } from '../src/team/team.contracts.js';
 import { eventsRoute } from '../src/realtime/events.contracts.js';
 
 const OUTPUT = fileURLToPath(new URL('../openapi.json', import.meta.url));
@@ -22,6 +23,7 @@ const ROUTES: ApiRoute[] = [
   ...performanceRoutes,
   ...metricsRoutes,
   ...usageRoutes,
+  ...teamRoutes,
   ...catalogAdminRoutes,
   ...agentConfigRoutes,
 ];

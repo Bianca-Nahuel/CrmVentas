@@ -20,6 +20,7 @@ export interface AuthClientPort {
   signIn: { email: PanelAuthClient['signIn']['email'] };
   signOut: PanelAuthClient['signOut'];
   organization: { setActive: PanelAuthClient['organization']['setActive'] };
+  changePassword: PanelAuthClient['changePassword'];
 }
 
 export const AUTH_CLIENT = new InjectionToken<AuthClientPort>('AUTH_CLIENT', {

@@ -51,6 +51,14 @@ export type { GetSalesMetrics$Params as GetSalesMetrics$Params } from './fn/pane
 export { getSalesMetrics as getSalesMetrics } from './fn/panel/get-sales-metrics';
 export type { GetUsage$Params as GetUsage$Params } from './fn/panel/get-usage';
 export { getUsage as getUsage } from './fn/panel/get-usage';
+export type { ListTeam$Params as ListTeam$Params } from './fn/panel/list-team';
+export { listTeam as listTeam } from './fn/panel/list-team';
+export type { CreateTeamMember$Params as CreateTeamMember$Params } from './fn/panel/create-team-member';
+export { createTeamMember as createTeamMember } from './fn/panel/create-team-member';
+export type { UpdateTeamMember$Params as UpdateTeamMember$Params } from './fn/panel/update-team-member';
+export { updateTeamMember as updateTeamMember } from './fn/panel/update-team-member';
+export type { ResetTeamMemberPassword$Params as ResetTeamMemberPassword$Params } from './fn/panel/reset-team-member-password';
+export { resetTeamMemberPassword as resetTeamMemberPassword } from './fn/panel/reset-team-member-password';
 export type { ListCatalogImports$Params as ListCatalogImports$Params } from './fn/panel/list-catalog-imports';
 export { listCatalogImports as listCatalogImports } from './fn/panel/list-catalog-imports';
 export type { UploadCatalogImport$Params as UploadCatalogImport$Params } from './fn/panel/upload-catalog-import';
