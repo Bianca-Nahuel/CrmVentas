@@ -37,7 +37,6 @@ export interface PlaygroundResult {
 'cited': Array<string>;
 } | null);
 'model': (string | null);
-'costUsd': (string | null);
 };
   reply: (string | null);
   state: PlaygroundState;

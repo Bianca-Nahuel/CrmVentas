@@ -155,7 +155,7 @@ function emptyState(): PlaygroundState {
                   @if (result.detail.catalog; as catalog) {
                     <p>Catálogo: consultó {{ catalog.consulted.length }}, citó {{ catalog.cited.length }}</p>
                   }
-                  <p>Modelo {{ result.detail.model }} · costo USD {{ result.detail.costUsd ?? '—' }}</p>
+                  <p>Modelo {{ result.detail.model }}</p>
                 </div>
               </details>
             }
