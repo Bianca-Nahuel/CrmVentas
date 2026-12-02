@@ -11,12 +11,13 @@ describe('navegación por rol (permisos de libs/shared)', () => {
       'rendimiento',
       'catalogo',
       'agente',
+      'equipo',
       'consumo',
       'metricas',
     ]);
   });
 
-  it('admin ve todo menos Consumo', () => {
+  it('admin ve todo menos Consumo (Equipo sí)', () => {
     expect(paths('admin')).toEqual([
       'conversaciones',
       'leads',
@@ -24,11 +25,12 @@ describe('navegación por rol (permisos de libs/shared)', () => {
       'rendimiento',
       'catalogo',
       'agente',
+      'equipo',
       'metricas',
     ]);
   });
 
-  it('seller ve Conversaciones y Leads, sin Números, Catálogo, Agente ni Consumo', () => {
+  it('seller ve Conversaciones y Leads, sin Números, Catálogo, Agente, Equipo ni Consumo', () => {
     expect(paths('seller')).toEqual(['conversaciones', 'leads']);
   });
 

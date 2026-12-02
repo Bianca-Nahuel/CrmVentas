@@ -134,6 +134,25 @@ export class AuthService {
     return true;
   }
 
+  /**
+   * Cambia la contraseña (tarea 030) y cierra las otras sesiones. Devuelve null si salió bien o un texto
+   * para mostrar. Nunca loguea las contraseñas.
+   */
+  async changePassword(currentPassword: string, newPassword: string): Promise<string | null> {
+    const result = await this.client.changePassword({
+      currentPassword,
+      newPassword,
+      revokeOtherSessions: true,
+    });
+    if (!result.error) return null;
+    const code = result.error.code ?? '';
+    if (code === 'INVALID_PASSWORD') return 'La contraseña actual no es correcta.';
+    if (code === 'PASSWORD_TOO_SHORT') return 'La contraseña nueva es muy corta.';
+    if (code === 'PASSWORD_TOO_LONG') return 'La contraseña nueva es muy larga.';
+    if (result.error.status === 403) return 'Por seguridad, volvé a iniciar sesión y probá de nuevo.';
+    return 'No pudimos cambiar la contraseña. Probá de nuevo.';
+  }
+
   async signOut(): Promise<void> {
     this.leaving.set(true);
     try {

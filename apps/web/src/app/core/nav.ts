@@ -7,6 +7,7 @@ import {
   Package,
   RadioTower,
   TrendingUp,
+  UserCog,
   Users,
   type IconNode,
 } from 'lucide';
@@ -73,6 +74,13 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: Bot,
     permission: { config: ['update'] },
     soon: 'Acá vas a configurar qué responde el agente, qué datos pide y cuándo deriva.',
+  },
+  {
+    path: 'equipo',
+    label: 'Equipo',
+    icon: UserCog,
+    permission: { member: ['update'] },
+    soon: 'Acá vas a sumar y dar de baja a las personas que usan el panel.',
   },
   {
     path: 'consumo',

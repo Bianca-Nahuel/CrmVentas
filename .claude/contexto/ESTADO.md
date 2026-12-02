@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-12-02 (tarea 029, Métricas comerciales)_
+_Última actualización: 2026-12-02 (tarea 030, alta de empresas y equipo)_
 
 > Esta rama (`claude/bandeja-y-leads`) sale de `claude/panel-angular-base`, que sale de `main`. El estado de
 > la tarea 010 del agente (rama `claude/hopeful-darwin-mfj88r`, decisiones #63–#67) no está acá: al mergear,
@@ -8,7 +8,13 @@ _Última actualización: 2026-12-02 (tarea 029, Métricas comerciales)_
 
 ## Hecho
 
-- **Tarea 029 (Métricas comerciales):** hecha el 2026-12-02 en la rama `claude/metricas-comerciales` (sale de `main` con el PR #7), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/029-metricas-comerciales.md`, la decisión #127 y la deuda de la 029.
+- **Tarea 030 (alta de empresas y equipo):** hecha el 2026-12-02 en la rama `claude/equipo-y-empresas` (sale de `main` con el PR #8), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/030-alta-de-empresas-y-equipo.md`, la decisión #128 y la deuda de la 030.
+  - **Qué hay:** `npm run admin:tenant` (empresa + owner + plan), sección **Equipo** (alta con contraseña temporal, rol, baja/reactivación, contraseña nueva) y **Mi cuenta** (cambiar contraseña). Un email que ya tiene cuenta no se suma desde el panel (lo resuelve soporte).
+  - **Verificación:** lint, typecheck y build OK; probado a mano en el navegador; tests escritos (`team-api.test.ts`, `team-format.spec.ts`, ajustes en `auth-flow.test.ts` y `nav.spec.ts`) y **sin correr**.
+  - **Revisores:** aprobaron los dos en la tercera ronda (seguridad marcó la toma de cuentas por email ajeno; corregido).
+  - **Al commitear:** dejar afuera `.claude/launch.json` y `tools/panel-pruebas/`.
+
+- **Tarea 029 (Métricas comerciales):** hecha el 2026-12-02; mergeada a `main` en el PR #8. Ver el "Resultado" en `docs/tareas/hechas/029-metricas-comerciales.md`, la decisión #127 y la deuda de la 029.
   - **Qué hay:** `GET /api/metrics/sales` (owner, admin y viewer) y la sección Métricas: embudo, por semana, por número, cómo terminan, por qué se derivan y productos más consultados. Rendimiento sigue siendo lo del equipo.
   - **Migraciones 0032 y 0033:** ya aplicadas en la base local (la 0033 da el permiso de las columnas nuevas; sin ella se caía el refresco de métricas).
   - **Verificación:** lint, typecheck y build OK; probado en el navegador con Cerámicos Demo; refresco de métricas probado como ventas_app; tests escritos (`apps/api/test/metrics-api.test.ts`, `metrics-format.spec.ts`) y **sin correr**.
@@ -140,7 +146,7 @@ _Última actualización: 2026-12-02 (tarea 029, Métricas comerciales)_
 
 ## Siguiente
 
-- **Tareas 008, 028 y 029:** correr `npm run test` (sobre todo `test/ai-billing.test.ts`, `test/usage-api.test.ts` y `test/metrics-api.test.ts`) y agregar `AI_PLATFORM_DAILY_USD_CAP` al archivo de entorno local (hoy lo pasa `.claude/launch.json`). La 008 y la 028 ya están en `main` (PR #6 y #7); la 029, commit y PR. Antes de desplegar: `db:migrate` (0029 a 0033). Antes de desplegar: `db:migrate` (0029 a 0031), configurar la facturación de cada empresa con `admin:billing` y el límite de gasto en la clave de OpenRouter. Siguiente tarea natural: la 009 (claves propias).
+- **Tareas 008, 028, 029 y 030:** correr `npm run test` (sobre todo `test/ai-billing.test.ts`, `test/usage-api.test.ts`, `test/metrics-api.test.ts` y `test/team-api.test.ts`) y agregar `AI_PLATFORM_DAILY_USD_CAP` al archivo de entorno local (hoy lo pasa `.claude/launch.json`). La 008, la 028 y la 029 ya están en `main` (PR #6, #7 y #8); la 030, commit y PR. Antes de desplegar: `db:migrate` (0029 a 0033). Antes de desplegar: `db:migrate` (0029 a 0031), configurar la facturación de cada empresa con `admin:billing` y el límite de gasto en la clave de OpenRouter. Siguiente tarea natural: la 009 (claves propias).
 - **Antes de desplegar la 027:** `db:migrate` (0026 a 0028).
 - **Deuda de la 027:** arreglar `catalog-db.test.ts:392`, escribir los tests de la tarea, pasar los límites en memoria a la base y decidir el presupuesto del bundle. Además, el extractor de Lecer de la empresa de prueba ya no encuentra el precio en la página (revisarlo con el probador del panel).
 
@@ -177,6 +183,8 @@ _Última actualización: 2026-12-02 (tarea 029, Métricas comerciales)_
 - Antes de `npm run test`, bajar `npm run dev:api` (comparten la cola de pg-boss).
 - Evals: siempre con `--max-usd`. Una corrida completa de la 006 con DeepSeek cuesta ~USD 0,07 y los 26 de catálogo ~USD 0,06. Correr sin `--rubro` ni `--case` también incluye los de catálogo. En Windows, TaskStop corta el shell pero no el proceso node: terminarlo por PID (para `dev:api`, el que escucha en el 3000) y esperar a que venza su registro en `pgboss.instance` antes de `npm run test`.
 - Tarea de endurecimiento de seguridad: ver las secciones de "Deuda" en `docs/decisiones.md`.
+
+- **Camino al MVP (orden propuesto):** despliegue a producción (compose con Caddy y HTTPS, backups a B2, `admin:*` habilitados en producción, rate limit en la base y nonce de la CSP), prueba real de punta a punta con WhatsApp, aviso al vendedor cuando la IA deriva y catálogo de Lecer (extractor y Excel limpio).
 
 ## Bloqueos / pendientes externos
 

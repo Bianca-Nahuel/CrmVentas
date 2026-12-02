@@ -17,6 +17,7 @@ const SECTIONS: Record<string, Pick<Route, 'loadChildren'>> = {
   agente: { loadChildren: () => import('./pages/agent.routes').then((m) => m.AGENT_ROUTES) },
   consumo: { loadChildren: () => import('./pages/usage.routes').then((m) => m.USAGE_ROUTES) },
   metricas: { loadChildren: () => import('./pages/metrics.routes').then((m) => m.METRICS_ROUTES) },
+  equipo: { loadChildren: () => import('./pages/team.routes').then((m) => m.TEAM_ROUTES) },
 };
 const comingSoon = () => import('./pages/coming-soon/coming-soon-page').then((m) => m.ComingSoonPage);
 
@@ -48,6 +49,12 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', canActivate: [homeGuard], children: [] },
       // Canales se unificó con Números y vendedores: los links viejos van a Números.
       { path: 'canales', redirectTo: 'numeros' },
+      // Mi cuenta (tarea 030): cambiar la contraseña. Para todos los roles, fuera del menú lateral.
+      {
+        path: 'cuenta',
+        title: 'Mi cuenta',
+        loadComponent: () => import('./pages/account/account-page').then((m) => m.AccountPage),
+      },
       ...NAV_ITEMS.map((item) => ({
         path: item.path,
         title: item.label,
