@@ -7,6 +7,7 @@
 // La cola es singleton por conversación (una corrida activa a la vez) y el envío es idempotente por el
 // entrante ('ai:' + messageId), así un reintento nunca manda dos veces.
 // Logs: ids, decisión, puntaje, costo y latencia. Nunca el texto del cliente, el prompt ni la respuesta.
+import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import type { MessageType, TenantConfig } from '@ventas/shared';
 import { sql } from 'drizzle-orm';
@@ -197,7 +198,7 @@ export class AiReplyService {
       call = { kind: 'ok', result: await selection.client.complete(prepared.request) };
     } catch (error) {
       if (!(error instanceof LlmError)) {
-        await this.budget.release(reservation.reservationId);
+        await this.budget.release(job.tenantId, reservation.reservationId);
         if (typingSince) await this.stopTyping(job);
         throw error;
       }
@@ -205,12 +206,18 @@ export class AiReplyService {
     }
 
     // ---- T2 ----
+    const charged = call.kind === 'ok' ? call.result : call.error.charged;
     let outcome: AiReplyOutcome & { runId?: string };
     try {
       outcome = await this.finish(job, input, prepared, selection, configVersion, call, typingSince);
     } catch (error) {
-      // Falló la base en la T2: pg-boss reintenta; mientras, que no quede "escribiendo…".
+      // Falló la base en la T2: pg-boss reintenta; mientras, que no quede "escribiendo…". El modelo ya se
+      // cobró: el costo va al libro igual (con un id sintético, no hay ai_run).
       if (typingSince) await this.stopTyping(job);
+      // Que un error al cerrarla no tape el original: la reserva la libera el trabajo de huérfanas.
+      await this.closeReservation(job.tenantId, reservation.reservationId, charged, randomUUID()).catch(() =>
+        this.logger.warn({ msg: 'ai-reply: no se pudo cerrar la reserva', tenantId: job.tenantId }),
+      );
       throw error;
     }
     // Sin mensaje que mandar (none, pausada, error…): que no quede "escribiendo…" colgado.
@@ -219,11 +226,25 @@ export class AiReplyService {
       // Sin bloquear la respuesta: si falla, el próximo turno con catálogo lo vuelve a pedir.
       await this.catalogRefresh.schedule(job.tenantId).catch(() => undefined);
     }
-    const charged = call.kind === 'ok' ? call.result : call.error.charged;
-    if (charged && outcome.runId)
-      await this.budget.settle(reservation.reservationId, charged.costUsd, outcome.runId);
-    else await this.budget.release(reservation.reservationId);
+    // Sin runId (la conversación ya no existe) el costo se registra igual, con un id sintético.
+    await this.closeReservation(
+      job.tenantId,
+      reservation.reservationId,
+      charged,
+      outcome.runId ?? randomUUID(),
+    );
     return outcome;
+  }
+
+  /** Cierra la reserva del presupuesto: settle si hubo cobro, release si no. */
+  private async closeReservation(
+    tenantId: string,
+    reservationId: string,
+    charged: { costUsd: string } | undefined,
+    runId: string,
+  ): Promise<void> {
+    if (charged) await this.budget.settle(tenantId, reservationId, charged.costUsd, runId);
+    else await this.budget.release(tenantId, reservationId);
   }
 
   /** T2: re-verifica con la conversación bloqueada, decide y aplica todo en una transacción. */

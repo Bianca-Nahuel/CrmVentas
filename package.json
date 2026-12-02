@@ -36,6 +36,9 @@
     "dev:test-extractor": "npm run build:shared && npm run dev:test-extractor -w @ventas/api --",
     "dev:backfill-metrics": "npm run build:shared && npm run dev:backfill-metrics -w @ventas/api --",
     "dev:review": "npm run build:shared && npm run dev:review -w @ventas/api --",
+    "admin:billing": "npm run admin:billing -w @ventas/api --",
+    "admin:credits": "npm run admin:credits -w @ventas/api --",
+    "ai:usage": "npm run build:shared && npm run ai:usage -w @ventas/api --",
     "evals": "npm run build:shared && npm run evals -w @ventas/api --",
     "evals:review": "npm run build:shared && npm run evals:review -w @ventas/api --"
   },

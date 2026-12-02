@@ -315,3 +315,25 @@ upgrade-insecure-requests
   siguen restringidos, que es lo que importa contra XSS.
 - `connect-src 'self'`: la API está en el mismo origen. Si después se sirven archivos desde Cloudflare R2,
   agregar su dominio en `img-src`.
+
+## 9. Créditos y gasto de la IA (tarea 008)
+
+Cada empresa necesita una configuración de facturación para que su IA corra: sin ella, la IA no responde y
+deriva a una persona. El seed se la da a las empresas de prueba (modo `platform`, 50.000 créditos por mes).
+Para otra empresa:
+
+```bash
+npm run admin:billing -- --tenant <id> --mode platform --credits 50000      # plan mensual
+npm run admin:credits -- --tenant <id> --adjust 10000 --note "compra extra"  # ajuste del mes en curso
+npm run ai:usage -- --tenant <id> --month 2026-12                           # reporte de consumo
+```
+
+- `admin:*` se conectan como `ventas_owner` (`DATABASE_URL_MIGRATIONS`): la app no puede darse créditos.
+- 1 crédito = USD 0,001 de costo del modelo; con el margen por defecto (×1,5), USD 1 de costo consume
+  1.500 créditos. Los créditos del mes no se acumulan.
+- `AI_PLATFORM_DAILY_USD_CAP` (obligatorio con `AI_ENABLED=true`) corta la IA de todas las empresas en modo
+  `platform` cuando el gasto real del día (UTC) lo supera.
+
+**Última barrera, fuera de nuestro código:** configurar un **límite de gasto en la clave de OpenRouter**
+(en openrouter.ai, en la configuración de la clave, "Credit limit"), un poco por encima del tope diario
+multiplicado por los días que tarda alguien en mirar. Si el código fallara, OpenRouter corta igual.

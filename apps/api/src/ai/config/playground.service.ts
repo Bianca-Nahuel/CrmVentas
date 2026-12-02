@@ -8,6 +8,7 @@
 // - Límites: 20 mensajes por prueba, 30 turnos por hora por empresa, AI_ENABLED y el AiBudgetGuard.
 // - Corre fuera de la transacción del request (@NoTransaction): el modelo tarda segundos.
 // Logs: solo ids, decisión y costo, nunca los mensajes de prueba ni la config.
+import { randomUUID } from 'node:crypto';
 import {
   ConflictException,
   HttpException,
@@ -173,7 +174,7 @@ export class PlaygroundService {
       result = await selection.client.complete(prepared.request);
     } catch (error) {
       if (!(error instanceof LlmError)) {
-        await this.budget.release(reservation.reservationId);
+        await this.budget.release(context.tenantId, reservation.reservationId);
         throw error;
       }
       failure = error;
@@ -201,6 +202,7 @@ export class PlaygroundService {
               : 'handed_off'
           : 'none';
 
+    // Si falla el registro, el modelo ya se cobró: el costo va al libro igual, con un id sintético.
     const runId = await withTenantTransaction(this.database.db, ids, async (tx) => {
       const [run] = await tx
         .insert(aiPlaygroundRuns)
@@ -225,9 +227,20 @@ export class PlaygroundService {
         })
         .returning({ id: aiPlaygroundRuns.id });
       return run!.id;
+    }).catch(async (error: unknown) => {
+      // Que un error al cerrar la reserva no tape el original: la libera el trabajo de huérfanas.
+      await (
+        charged
+          ? this.budget.settle(context.tenantId, reservation.reservationId, charged.costUsd, randomUUID())
+          : this.budget.release(context.tenantId, reservation.reservationId)
+      ).catch(() =>
+        this.logger.warn({ msg: 'playground: no se pudo cerrar la reserva', tenantId: context.tenantId }),
+      );
+      throw error;
     });
-    if (charged) await this.budget.settle(reservation.reservationId, charged.costUsd, runId);
-    else await this.budget.release(reservation.reservationId);
+    if (charged)
+      await this.budget.settle(context.tenantId, reservation.reservationId, charged.costUsd, runId);
+    else await this.budget.release(context.tenantId, reservation.reservationId);
     this.logger.log({
       msg: 'playground',
       tenantId: context.tenantId,

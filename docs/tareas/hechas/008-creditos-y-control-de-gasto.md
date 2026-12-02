@@ -154,3 +154,64 @@ Dejalas como constantes o columnas de la configuración de facturación, documen
 Resumen: archivos creados, mecanismo de administración elegido y su porqué, valores por defecto, resultado
 de cada punto de la verificación, veredicto de `revisor-codigo` y `revisor-seguridad`, decisiones nuevas
 en `docs/decisiones.md` y mensaje de commit propuesto.
+
+## Resultado
+
+Hecha el 2026-12-02 en la rama `claude/creditos-gasto` (sale de `main` con el PR #5). Sin commitear.
+
+### Archivos
+
+- **Base:** `apps/api/src/db/schema/billing.ts`; migraciones `0029_creditos_ia` (tablas), `0030_creditos_ia_rls`
+  (permisos, RLS, política RESTRICTIVE de INSERT, `ai_billing_grant_current`, `ai_platform_spend_today`, cola
+  `ai-billing-hourly`) y `0031_creditos_ia_indice` (índice por reserva y tope que falla cerrado). Aplicadas en local.
+- **API:** `apps/api/src/ai/billing/` (`ledger.ts`, `credit-budget-guard.ts`, `billing-hourly.worker.ts`,
+  `ai-usage.service.ts`); `AiBudgetGuard` con `tenantId` en `settle`/`release` (ai-reply, playground y analista);
+  `reply-engine.ts` (reserva para el máximo de vueltas); `env.ts` (`AI_PLATFORM_DAILY_USD_CAP`,
+  `AI_BILLING_JOBS_ENABLED`); `ai.module.ts`, `jobs.module.ts`, `pools.ts`.
+- **Scripts:** `scripts/lib/billing-admin.ts`, `admin-billing.ts`, `admin-credits.ts`, `ai-usage.ts`; el seed da
+  50.000 créditos por mes a las dos empresas de prueba.
+- **Tests:** `test/ai-billing.test.ts` (uno o más por punto de la verificación), `test/env.test.ts`, `test/setup.ts`.
+- **Docs:** `.env.example`, `docs/entorno-dev.md` (sección 9, con el límite de gasto en OpenRouter), decisiones
+  #118 a #125 y "Deuda pendiente (tarea 008)" en `docs/decisiones.md`.
+
+### Mecanismo de administración
+
+Scripts conectados como `ventas_owner` (`DATABASE_URL_MIGRATIONS`), que la API nunca tiene (#123). `ventas_app`
+solo lee la configuración y solo puede insertar `reserve` y, de una reserva propia, `settle`/`release`, con
+créditos <= 0 (CHECK). El grant mensual lo dispara la app con una función que no elige monto ni mes.
+
+### Verificación
+
+| Punto                                                 | Cómo                                                                       | Estado                               |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------ |
+| 1. 100 créditos, dos reservas de 60 en paralelo       | test `1.`                                                                  | escrito, sin correr                  |
+| 2. 20 corridas, saldo para 5                          | test `2.` por `AiReplyService` con `LlmClient` falso y barrera determinista | escrito, sin correr                  |
+| 3. settle menor y mayor                               | test `3.`                                                                  | escrito, sin correr                  |
+| 4. reserva huérfana                                   | test `4.` (incluye settle tardío)                                          | escrito, sin correr                  |
+| 5. sin créditos → `skipped:no_credits` y derivada     | test `5.` (también `platform_cap`)                                         | escrito, sin correr                  |
+| 6. sin fila de facturación                            | test `6.`                                                                  | escrito, sin correr                  |
+| 7. avisos 80 % / 100 % una vez                        | test `7.`                                                                  | escrito, sin correr                  |
+| 8. tope global y "al día siguiente"                   | test `8.`                                                                  | escrito, sin correr                  |
+| 9. permisos de `ventas_app`                           | test `9.`                                                                  | escrito, sin correr                  |
+| 10. aislamiento entre empresas                        | test `10.`                                                                 | escrito, sin correr                  |
+| 11. grant mensual dos veces                           | test `11.`                                                                 | escrito, sin correr                  |
+| 12. `ai:usage`                                        | test `12.` (servicio) + `npm run ai:usage` contra Cerámicos Demo           | script probado; test sin correr      |
+| 13. logs sin datos personales                         | test `13.`                                                                 | escrito, sin correr                  |
+| 14. `git status` sin el archivo de secretos           | revisado                                                                   | OK                                   |
+
+- `npm run lint` y `npm run build`: OK. `npm run typecheck`: solo el error previo de `test/inbox-reply.test.ts:317`.
+- `npm run test`: **sin correr** (lo corre el usuario).
+
+### Revisores
+
+- `revisor-seguridad`: **APROBADO** en la primera ronda, con 5 BAJO. Se aplicaron 3 (reserva para el máximo de
+  vueltas, settle siempre que hubo cobro, tope que falla cerrado); los otros 2 quedaron como deuda.
+- `revisor-codigo`: **CAMBIOS REQUERIDOS** en la primera ronda (2 bloqueantes en tests: `env.test.ts` y el conteo
+  de logs; 2 importantes: test 2 no determinista y falta del tope por el pipeline; menores: índice, `run()`,
+  deuda). Todo corregido; **APROBADO** en la segunda, con 2 menores que también se aplicaron.
+
+### Decisiones fuera de la tarea
+
+#118 a #125: `usd_cost` con 8 decimales (la tarea decía 6), `byok` bloqueado en el script hasta la 009, grant
+también en `reserve`, `settle`/`release` con `tenantId`, tope obligatorio con `AI_ENABLED=true` (20 USD en el
+ejemplo), reservas huérfanas a los 15 min, sin tabla de saldos y reserva para 4 vueltas con catálogo.

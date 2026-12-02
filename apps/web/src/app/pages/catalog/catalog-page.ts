@@ -10,8 +10,8 @@ const TABS = [
 
 /**
  * Catálogo (tarea 027, owner y admin): los productos que puede consultar el agente, la importación del
- * Excel en tres pasos, el historial (con "volver a la anterior") y la configuración del catálogo y del
- * extractor de la web. Decide la API (catalog.update en todo).
+ * Excel en tres pasos, el historial (con "volver a la anterior") y la configuración del catálogo (sin el
+ * extractor de la web, que no se edita desde el panel). Decide la API (catalog.update en todo).
  */
 @Component({
   selector: 'app-catalog-page',

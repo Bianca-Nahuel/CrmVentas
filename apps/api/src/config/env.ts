@@ -87,6 +87,19 @@ const envSchema = z.object({
       .regex(/^sk-or-[A-Za-z0-9_-]{16,}$/, 'tiene que ser una clave de OpenRouter (sk-or-…)')
       .optional(),
   ),
+  // Tope diario de gasto de la IA en USD para TODAS las empresas en modo platform (tarea 008), sumado en el
+  // día UTC. Superado, la IA de esas empresas se corta hasta el día siguiente. Obligatorio con
+  // AI_ENABLED=true; sin él, la IA en modo platform no corre.
+  AI_PLATFORM_DAILY_USD_CAP: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z.coerce.number().positive().max(100_000).optional(),
+  ),
+  // Trabajo horario de los créditos (grant mensual y reservas huérfanas). Los tests lo apagan y lo llaman
+  // a mano.
+  AI_BILLING_JOBS_ENABLED: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((value) => value === 'true'),
   // Trabajo diario de la tarea 026 (cierre por inactividad, revisiones de calidad y resumen semanal).
   // Los tests lo apagan: comparten la base con desarrollo.
   PERFORMANCE_DAILY_ENABLED: z
@@ -112,6 +125,13 @@ const envSchemaWithRules = envSchema.superRefine((env, ctx) => {
     ctx.addIssue({
       code: 'custom',
       path: ['OPENROUTER_API_KEY'],
+      message: 'obligatoria con AI_ENABLED=true',
+    });
+  }
+  if (env.AI_ENABLED && env.AI_PLATFORM_DAILY_USD_CAP === undefined) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['AI_PLATFORM_DAILY_USD_CAP'],
       message: 'obligatoria con AI_ENABLED=true',
     });
   }

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-11-02 (tarea 027, paneles de catálogo y del agente)_
+_Última actualización: 2026-12-02 (tarea 008, créditos y control de gasto)_
 
 > Esta rama (`claude/bandeja-y-leads`) sale de `claude/panel-angular-base`, que sale de `main`. El estado de
 > la tarea 010 del agente (rama `claude/hopeful-darwin-mfj88r`, decisiones #63–#67) no está acá: al mergear,
@@ -8,7 +8,15 @@ _Última actualización: 2026-11-02 (tarea 027, paneles de catálogo y del agent
 
 ## Hecho
 
-- **Tarea 027 (paneles de catálogo y configuración del agente):** hecha el 2026-11-02 en la rama `claude/test-tiempo-real`, **sin commitear** (va encima de la 026, que tampoco está commiteada). Ver el "Resultado" en `docs/tareas/hechas/027-paneles-catalogo-y-agente.md`, las decisiones #113 a #117 y la deuda de la 027.
+- **Tarea 008 (créditos y control de gasto de la IA):** hecha el 2026-12-02 en la rama `claude/creditos-gasto` (sale de `main` con el PR #5), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/008-creditos-y-control-de-gasto.md`, las decisiones #118 a #125 y la deuda de la 008.
+  - **Qué hay:** `tenant_ai_billing`, libro `ai_credit_ledger` solo de agregado y `ai_billing_alerts`; `CreditBudgetGuard` (lock por empresa, tope global `AI_PLATFORM_DAILY_USD_CAP`, avisos del 80 % y 100 %); trabajo `ai-billing-hourly` (grant mensual y reservas huérfanas); `npm run admin:billing`, `admin:credits` (como `ventas_owner`) y `ai:usage`.
+  - **Migraciones 0029 a 0031:** ya aplicadas en la base local. El seed da 50.000 créditos por mes a las empresas de prueba (ya corrido).
+  - **`AI_PLATFORM_DAILY_USD_CAP` es obligatoria con `AI_ENABLED=true`:** el usuario tiene que agregarla a su archivo de entorno local (en `.env.example` está con 20); sin ella la API no arranca.
+  - **Verificación:** lint y build OK; typecheck solo con el error previo de `inbox-reply.test.ts:317`; tests escritos (`test/ai-billing.test.ts`) y **sin correr** (los corre el usuario).
+  - **Revisores:** seguridad aprobó en la primera ronda; código en la segunda.
+  - **Al commitear:** dejar afuera `.claude/launch.json` y `tools/panel-pruebas/`.
+
+- **Tarea 027 (paneles de catálogo y configuración del agente):** hecha el 2026-11-02; commiteada y mergeada a `main` (PR #5). Ver el "Resultado" en `docs/tareas/hechas/027-paneles-catalogo-y-agente.md`, las decisiones #113 a #117 y la deuda de la 027.
   - **Qué hay:**
     - `/catalogo`: Productos, Importar en 3 pasos, Historial con "volver a la anterior" y Configuración con el probador del extractor;
     - `/agente`: 8 secciones con Signal Forms validadas con el mismo zod, historial con comparar y restaurar, y el playground (no envía ni guarda mensajes).
@@ -105,7 +113,7 @@ _Última actualización: 2026-11-02 (tarea 027, paneles de catálogo y del agent
 
 ## Hecho (tarea 026)
 
-- **Tarea 026 (revisión de vendedores):** hecha el 2026-11-02 en la rama `claude/test-tiempo-real`, **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/026-revision-de-vendedores.md` y las decisiones #102 a #111. Los dos revisores aprobaron y el usuario aprobó las capturas.
+- **Tarea 026 (revisión de vendedores):** hecha el 2026-11-02; commiteada y mergeada a `main` (PR #5). Ver el "Resultado" en `docs/tareas/hechas/026-revision-de-vendedores.md` y las decisiones #102 a #111. Los dos revisores aprobaron y el usuario aprobó las capturas.
   - **Verificación:** API 769/769, panel 107/107 y e2e 121/121; lint, typecheck y build OK.
   - **Evals del analista:** Haiku 24/24 y DeepSeek 20/24.
   - **Qué hay:**
@@ -120,10 +128,11 @@ _Última actualización: 2026-11-02 (tarea 027, paneles de catálogo y del agent
 
 ## Siguiente
 
-- **Prueba de la 027 en el navegador** (guía en su "Resultado") y después el commit, con el mensaje propuesto en la sesión. Antes de desplegar: `db:migrate` (0026 a 0028).
+- **Tarea 008:** correr `npm run test` (sobre todo `test/ai-billing.test.ts`), agregar `AI_PLATFORM_DAILY_USD_CAP` al archivo de entorno local, commit y PR. Antes de desplegar: `db:migrate` (0029 a 0031), configurar la facturación de cada empresa con `admin:billing` y el límite de gasto en la clave de OpenRouter. Siguiente tarea natural: la 009 (claves propias).
+- **Antes de desplegar la 027:** `db:migrate` (0026 a 0028).
 - **Deuda de la 027:** arreglar `catalog-db.test.ts:392`, escribir los tests de la tarea, pasar los límites en memoria a la base y decidir el presupuesto del bundle. Además, el extractor de Lecer de la empresa de prueba ya no encuentra el precio en la página (revisarlo con el probador del panel).
 
-- **Commit de la 026** (mensaje propuesto en la sesión). Al commitear, dejar afuera `.claude/launch.json` y `tools/panel-pruebas/`. Antes de desplegar: `db:migrate` (de la 0021 a la 0025) y `npm run dev:backfill-metrics` para las conversaciones existentes.
+- **Antes de desplegar la 026:** `db:migrate` (de la 0021 a la 0025) y `npm run dev:backfill-metrics` para las conversaciones existentes.
 - **Deuda de la 026:** ver "Deuda pendiente (tarea 026)" en `docs/decisiones.md`. Lo principal: que cada vendedor vea sus propias revisiones, el calendario de feriados y que el tope diario cuente los intentos fallidos.
 
 - **Prueba real de la 011 con WAHA** (con el OK del usuario y el número de prueba): alta desde el panel, escaneo, entrante en la bandeja, desconectar y reconectar. Confirmar qué responde `/logout` en una sesión sin teléfono (se asumió 422).
@@ -152,7 +161,7 @@ _Última actualización: 2026-11-02 (tarea 027, paneles de catálogo y del agent
 - Seguimientos de la 007 (ver "Deuda pendiente (tarea 007)" en `docs/decisiones.md`): error de OpenRouter que deja al cliente sin respuesta y sin detalle registrado; lead caliente al que se le responde (CAT24, C16); 45 m² sin calcular en el primer turno (CAT05); parser `number_dot`.
 - Empresa de prueba: actualizar o desactivar el disparador `custom_recomendacion` ("todavía no hay catálogo"); evaluar `availability_source: web` (la web muestra "PRODUCTO SIN STOCK"). El Excel real trae filas partidas y "�" en lugar de "á": pedirle a la empresa un archivo limpio.
 - Proponer al usuario actualizar la línea de disponibilidad de `CLAUDE.md` (decisión #56).
-- Tarea 008 (créditos): reemplazar `NoopBudgetGuard`; ver la deuda de la 006 (doble llamada si falla la T2, tope de corridas por conversación, límite de gasto en la clave de OpenRouter).
+- Deuda de la 006 que sigue abierta: tope de corridas por conversación y límite de gasto en la clave de OpenRouter (lo configura el usuario).
 - Antes de `npm run test`, bajar `npm run dev:api` (comparten la cola de pg-boss).
 - Evals: siempre con `--max-usd`. Una corrida completa de la 006 con DeepSeek cuesta ~USD 0,07 y los 26 de catálogo ~USD 0,06. Correr sin `--rubro` ni `--case` también incluye los de catálogo. En Windows, TaskStop corta el shell pero no el proceso node: terminarlo por PID (para `dev:api`, el que escucha en el 3000) y esperar a que venza su registro en `pgboss.instance` antes de `npm run test`.
 - Tarea de endurecimiento de seguridad: ver las secciones de "Deuda" en `docs/decisiones.md`.
