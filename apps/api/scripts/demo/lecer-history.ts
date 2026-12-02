@@ -178,6 +178,30 @@ const ITEMS: Item[] = [
   },
 ];
 
+/** Cómo nombra un vendedor cada producto (tipo, marca, color, medida), sin el nombre completo del catálogo. */
+const SAY: Record<string, string> = {
+  'Porcelanato Bare Gris 1era 60x60 Rectificado': 'el Bare gris de San Lorenzo, en 60x60',
+  'Porcelanato Suburban Light Grey Nat 1era 60x120 Rectificado': 'el Suburban gris claro de Vite, en 60x120',
+  'Porcelanato City Marfil Fit 1era 58x58 Rectificado': 'el City marfil de San Lorenzo, en 58x58',
+  'Porcelanato Pietra Natura Sabbia 1era 80x80 Rectificado': 'el Pietra Natura color arena, en 80x80',
+  'Porcelanato Clinker Gris 1era 80x80 Rectificado': 'el Clinker gris en 80x80',
+  'Porcelanato Rocca Black Grip 1era 80x80 Rectificado': 'el Rocca negro antideslizante de Vite, en 80x80',
+  'Porcelanato Natura Out Ivory 1era 60x120 Rectificado': 'el Natura Out marfil de Vite, en 60x120',
+  'Cerámica Snow 1era 30x62 Rectificado': 'la cerámica Snow blanca de 30x62',
+  'Cerámica Brick Sand 1era 34x58': 'la cerámica Brick color arena, en 34x58',
+  'Klaukol Porcellanato Fluido 30kg': 'Klaukol para porcelanato',
+  'Klaukol Flex 30kg': 'el Klaukol Flex de 30 kilos',
+  'Klaukol Blanco Pro 30kg': 'el Klaukol blanco de 30 kilos',
+  'Pastina Gris Claro Performance 1kg': 'pastina Klaukol gris claro',
+  'Pastina Marfil Performance 1kg': 'pastina Klaukol marfil',
+  'Pastina Gris Plomo Performance 1kg': 'pastina Klaukol gris plomo',
+  'Pastina Negro Performance 1kg': 'pastina Klaukol negra',
+  'Pastina Boreal Clásica 5kg': 'pastina Klaukol color boreal',
+  'Pastina Talco Clásica 1kg': 'pastina Klaukol color talco',
+  'Pastina Bruma Clásica 5kg': 'pastina Klaukol color bruma',
+};
+const cite = (name: string) => `{cita:${name}|${SAY[name] ?? name}}`;
+
 const FAQ: [question: string, answer: string][] = [
   [
     'Hola, a qué hora cierran hoy?',
@@ -296,7 +320,7 @@ export function buildHistory(now: number, random: () => number): PlannedConversa
         {
           who: 'ia',
           at: at(1),
-          text: `¡Hola ${firstName}! Acá lo tenés: {link:${item.product}}. Para colocarlo te recomiendo {link:${item.glue}}, {link:${item.grout}} y sistema de nivelación con clips y cuñas. ¿Lo retirás o necesitás envío?`,
+          text: `¡Hola ${firstName}! Buenísimo, ${cite(item.product)} queda muy bien para eso. Para colocarlo te recomiendo ${cite(item.glue)}, ${cite(item.grout)} y sistema de nivelación con clips y cuñas. ¿Lo retirás o necesitás envío?`,
         },
       ];
       const delivery = random() < 0.5 ? 'retiro' : 'envio';

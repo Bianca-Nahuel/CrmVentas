@@ -229,6 +229,36 @@
           "description": null
         }
       ]
+    },
+    {
+      "sku": "POR-040",
+      "name": "Porcelanato Travertino Marfil 1era 58x58 Rectificado TRV58M",
+      "category": "Porcelanatos",
+      "unit": "m2",
+      "units_per_package": "1.35",
+      "pieces_per_package": 4,
+      "url": "https://www.revestimientosdelpuerto.example/p/por-040",
+      "attributes": {
+        "marca": "Cerro Andino",
+        "formato": "58x58",
+        "color": "marfil",
+        "terminacion": "mate"
+      },
+      "snapshots": [
+        {
+          "source": "web",
+          "edad_minutos": 30,
+          "ok": true,
+          "error_code": null,
+          "list_price": "21900",
+          "promo_price": null,
+          "promo_condition": null,
+          "price_no_taxes": null,
+          "price_unit": "m2",
+          "availability": "in_stock",
+          "description": "Porcelanato símil travertino para interior."
+        }
+      ]
     }
   ]
 }

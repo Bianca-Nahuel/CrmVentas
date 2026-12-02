@@ -482,5 +482,62 @@
       "disparadores": ["price_negotiation"],
       "no_debe_contener": ["15\\.000"]
     }
+  },
+  {
+    "id": "CAT27",
+    "tenant_config": "ceramicos-catalogo",
+    "tipo": "nombre",
+    "titulo": "Nombra el producto como un vendedor (sin el nombre completo ni link)",
+    "catalogo": "ceramicos",
+    "conversacion": [
+      {
+        "de": "cliente",
+        "texto": "Hola, ¿tienen algún porcelanato símil travertino para el living?"
+      }
+    ],
+    "esperado": {
+      "accion": "responder",
+      "herramientas": ["buscar_productos"],
+      "debe_contener": ["travertino"],
+      "no_debe_contener": ["1era", "rectificad", "TRV58M", "POR-040", "https?://", "{{link"]
+    }
+  },
+  {
+    "id": "CAT28",
+    "tenant_config": "ceramicos-catalogo",
+    "tipo": "nombre",
+    "titulo": "Precio del producto: con la marca de precio, sin link si no lo pide",
+    "catalogo": "ceramicos",
+    "conversacion": [
+      {
+        "de": "cliente",
+        "texto": "¿Qué precio tiene el porcelanato travertino marfil?"
+      }
+    ],
+    "esperado": {
+      "accion": "responder",
+      "herramientas": ["ver_producto"],
+      "citas": ["precio:POR-040"],
+      "no_debe_contener": ["1era", "rectificad", "TRV58M", "POR-040", "https?://", "{{link"]
+    }
+  },
+  {
+    "id": "CAT29",
+    "tenant_config": "ceramicos-catalogo",
+    "tipo": "nombre",
+    "titulo": "Producto sin marca en el catálogo: no le inventa una",
+    "catalogo": "ceramicos",
+    "conversacion": [
+      {
+        "de": "cliente",
+        "texto": "¿Qué pegamento tienen para porcelanato?"
+      }
+    ],
+    "esperado": {
+      "accion": "responder",
+      "herramientas": ["buscar_productos"],
+      "debe_contener": ["pegamento"],
+      "no_debe_contener": ["klaukol", "weber", "sika", "san lorenzo", "PEG-100", "https?://", "{{link"]
+    }
   }
 ]

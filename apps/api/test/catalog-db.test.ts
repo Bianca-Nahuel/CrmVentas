@@ -593,7 +593,7 @@ describe('7. turno del agente con catálogo', () => {
       'SELECT prompt_version, catalog_citations FROM ai_runs WHERE conversation_id = $1',
       [chat.conversationId],
     );
-    expect(rows[0].prompt_version).toBe('v2');
+    expect(rows[0].prompt_version).toBe('v3');
     const citations = rows[0].catalog_citations;
     expect(citations.consulted).toEqual(
       expect.arrayContaining([

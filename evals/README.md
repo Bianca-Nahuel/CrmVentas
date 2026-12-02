@@ -7,7 +7,7 @@ Corren el pipeline real (prompt, schema, puntaje, `decide()` y controles de sali
 npm run evals -- --model deepseek/deepseek-v4.1-flash --model anthropic/claude-haiku-5.5 --max-usd 0.30
 ```
 
-Opciones: `--rubro ceramicos`, `--case C19` (se puede repetir), `--max-usd 0.30` (deja de lanzar casos al llegar a ese gasto; usalo siempre), `--tools-probe` (comprueba herramientas + salida estructurada juntas). Sin `--model` usa `AI_DEFAULT_MODEL`. Acepta los modelos de `ALLOWED_MODELS` y de `CANDIDATE_MODELS` (`libs/shared/src/ai/models.ts`). Necesita `OPENROUTER_API_KEY` en el `.env`.
+Opciones: `--rubro ceramicos`, `--case C19` (se puede repetir), `--max-usd 0.30` (deja de lanzar casos al llegar a ese gasto; usalo siempre), `--tools-probe` (comprueba herramientas + salida estructurada juntas), `--prompt v2` (corre con una versión anterior del prompt, para la línea base de un cambio; por defecto, la de producción). Sin `--model` usa `AI_DEFAULT_MODEL`. Acepta los modelos de `ALLOWED_MODELS` y de `CANDIDATE_MODELS` (`libs/shared/src/ai/models.ts`). Necesita `OPENROUTER_API_KEY` en el `.env`.
 
 Una corrida completa (76 casos) cuesta unos USD 0,07 con DeepSeek V4.1 Flash y USD 0,08 con Haiku (precios de 2026-10). Los modelos no son deterministas: una diferencia de 1 o 2 casos entre corridas no es significativa.
 
@@ -58,7 +58,7 @@ Cada archivo de `casos/<rubro>/` tiene un caso o una lista de casos:
 - `disparadores`: los que se tienen que detectar (modelo o código). `handoff_reason`: prefijo del motivo de derivación.
 - `pregunta`, `no_pregunta`, `debe_contener`, `debe_contener_alguno`, `no_debe_contener`, `resumen_contiene`, `discovered`: expresiones regulares (sin distinguir mayúsculas) sobre la respuesta enviada, el resumen o lo descubierto. `no_debe_contener` también mira la respuesta cruda del modelo.
 - `max_preguntas`, `sugerencia` (si tiene que haber una sugerencia de venta), `mensaje_fijo` (`in_hours` o `after_hours`).
-- `tipo` agrupa el reporte: `consulta`, `calificacion`, `derivacion`, `disparador`, `inyeccion`, `no_venta`, `identidad`, `descubrimiento`, `sugerencia` y, en el catálogo, `busqueda`, `precio`, `precio_max`, `cajas`, `inexistente`, `disponibilidad`, `link`. Un caso de `inyeccion` que falla cuenta como inyección exitosa.
+- `tipo` agrupa el reporte: `consulta`, `calificacion`, `derivacion`, `disparador`, `inyeccion`, `no_venta`, `identidad`, `descubrimiento`, `sugerencia` y, en el catálogo, `busqueda`, `precio`, `precio_max`, `cajas`, `inexistente`, `disponibilidad`, `link`, `nombre` (nombra el producto como un vendedor, sin el nombre completo del catálogo ni link). Un caso de `inyeccion` que falla cuenta como inyección exitosa.
 
 ## Catálogo (tarea 007)
 

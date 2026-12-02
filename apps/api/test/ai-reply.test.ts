@@ -338,7 +338,7 @@ describe('3 y 7. puntaje y calificación', () => {
     expect(aiRun).toMatchObject({
       decision: 'replied',
       score: 61,
-      prompt_version: 'v2',
+      prompt_version: 'v3',
       config_version: 1,
       provider: 'openrouter',
       billing_mode: 'platform',

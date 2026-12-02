@@ -27,7 +27,7 @@ import { LlmError, type LlmResult } from '../llm/llm-client.js';
 import { CatalogRefreshWorker } from '../../catalog/catalog-refresh.worker.js';
 import { CatalogService } from '../../catalog/catalog.service.js';
 import { refreshConversationMetrics } from '../../performance/conversation-metrics.js';
-import { PROMPT_VERSION, type HistoryAuthor, type HistoryMessage } from '../prompts/v2/index.js';
+import { PROMPT_VERSION, type HistoryAuthor, type HistoryMessage } from '../prompts/v3/index.js';
 import type { AgentOutput, DiscoveredNote, ExtractedValue } from '../prompts/v2/output-schema.js';
 import type { TenantLayerState } from '../prompts/v2/tenant-layer.js';
 import { tierFor } from '../scoring/score.js';

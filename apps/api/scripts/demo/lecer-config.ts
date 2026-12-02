@@ -96,7 +96,7 @@ export function lecerConfig(channelIds: string[], catalog: unknown) {
         tone: 'cordial, cercano y breve, tuteando, como un vendedor de mostrador de Mar del Plata',
       },
       custom_instructions:
-        'Muchos clientes no saben cuántos metros necesitan: si no lo saben, explicales cómo calcularlo (está en las preguntas frecuentes). Cuando nombres un producto del catálogo, mandá su link.',
+        'Muchos clientes no saben cuántos metros necesitan: si no lo saben, explicales cómo calcularlo (está en las preguntas frecuentes). Nombrá los productos como lo diría un vendedor: tipo de producto, marca, color y medida (por ejemplo "el porcelanato Bare gris de San Lorenzo, en 60x60"), nunca el nombre completo del catálogo. No mandes links de productos.',
       sales_guidance:
         'Cuando el cliente quiere comprar cerámicos, porcelanatos o revestimientos, recomendá siempre lo necesario para colocarlos: el pegamento adecuado al material y al formato, la pastina del color que combine y el sistema de nivelación (clips o arcos y cuñas niveladoras) para que quede parejo, sobre todo en formatos grandes. Las "cuñas" Brisas del catálogo son bordes de pileta: no las ofrezcas como cuñas de nivelación. Si es para un baño, mencioná también los perfiles o guardacantos de terminación.',
       business_rules: [

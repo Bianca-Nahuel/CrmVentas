@@ -29,7 +29,7 @@ import { withTenantTransaction, type TenantContext } from '../../db/tenant-conte
 import { AI_BUDGET_GUARD, type AiBudgetGuard } from '../llm/budget-guard.js';
 import { LLM_CLIENT_FACTORY, type LlmClientFactory, type LlmSelection } from '../llm/llm-client.factory.js';
 import { LlmError, type LlmResult } from '../llm/llm-client.js';
-import { PROMPT_VERSION, type HistoryMessage } from '../prompts/v2/index.js';
+import { PROMPT_VERSION, type HistoryMessage } from '../prompts/v3/index.js';
 import type { AgentOutput } from '../prompts/v2/output-schema.js';
 import { burstTexts } from '../reply/ai-reply.service.js';
 import { localTime } from '../reply/business-hours.js';

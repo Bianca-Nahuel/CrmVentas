@@ -50,11 +50,16 @@ const SLUG = 'lecer';
 const MONTHLY_CREDITS = '15000';
 const MODEL = 'anthropic/claude-haiku-5.5';
 const TEAM = {
-  owner: { email: 'gustavo.ferraro@lecer.com.ar', name: 'Gustavo Ferraro' },
-  admin: { email: 'laura.benitez@lecer.com.ar', name: 'Laura Benítez' },
-  centro: { email: 'diego.sosa@lecer.com.ar', name: 'Diego Sosa' },
-  norte: { email: 'carolina.mendez@lecer.com.ar', name: 'Carolina Méndez' },
+  owner: { email: 'dueno@lecer.com.ar', name: 'Gustavo Ferraro' },
+  admin: { email: 'admin@lecer.com.ar', name: 'Laura Benítez' },
+  centro: { email: 'vendedor.centro@lecer.com.ar', name: 'Diego Sosa' },
+  norte: { email: 'vendedor.norte@lecer.com.ar', name: 'Carolina Méndez' },
 } as const;
+/** Emails que usó una versión anterior de la demo: --reset los reconoce y los borra. */
+const PREVIOUS_EMAILS = {
+  owner: ['gustavo.ferraro@lecer.com.ar'],
+  others: ['laura.benitez@lecer.com.ar', 'diego.sosa@lecer.com.ar', 'carolina.mendez@lecer.com.ar'],
+};
 const CHANNELS = {
   centro: { name: 'Lecer Centro', phone: '+5492230950100', session: 'demo-lecer-centro' },
   norte: { name: 'Lecer Norte', phone: '+5492230762200', session: 'demo-lecer-norte' },
@@ -138,14 +143,18 @@ class DemoError extends Error {}
  * no son miembros de otra empresa.
  */
 async function reset() {
-  const emails = Object.values(TEAM).map((member) => member.email);
+  const emails = [
+    ...Object.values(TEAM).map((member) => member.email),
+    ...PREVIOUS_EMAILS.owner,
+    ...PREVIOUS_EMAILS.others,
+  ];
   const tenant = await owner.query<{ id: string; demo: boolean }>(
     `SELECT t.id,
        NOT EXISTS (SELECT 1 FROM channels c WHERE c.tenant_id = t.id AND c.external_id NOT LIKE 'demo-lecer-%')
        AND EXISTS (SELECT 1 FROM memberships m JOIN users u ON u.id = m.user_id
-                   WHERE m.tenant_id = t.id AND m.role = 'owner' AND u.email = $2) AS demo
+                   WHERE m.tenant_id = t.id AND m.role = 'owner' AND u.email = ANY($2::text[])) AS demo
      FROM tenants t WHERE t.slug = $1`,
-    [SLUG, TEAM.owner.email],
+    [SLUG, [TEAM.owner.email, ...PREVIOUS_EMAILS.owner]],
   );
   const found = tenant.rows[0];
   if (found && !found.demo) {
@@ -352,20 +361,18 @@ async function insertConversation(
     .values({ tenantId, waId: phone(), profileName: plan.name, firstSeenAt: first, lastSeenAt: lastInbound })
     .returning({ id: contacts.id });
 
-  // Productos citados por la IA: {link:Nombre} → link; {cita:Nombre} → solo el nombre.
+  // Productos que nombra la IA: {cita:Nombre exacto|cómo lo dice} → el texto natural (sin links); el SKU cuenta
+  // como producto consultado para el top de Métricas.
   const cited: string[][] = [];
   const texts = plan.messages.map((message) => {
     const skus: string[] = [];
-    const text = message.text?.replace(/\{(link|cita):([^}]+)\}/g, (_, kind: string, name: string) => {
+    const text = message.text?.replace(/\{cita:([^}|]+)\|([^}]+)\}/g, (_, name: string, say: string) => {
       const product = products.get(name);
       if (!product) throw new DemoError(`Producto de la demo que no está en el catálogo: ${name}`);
       skus.push(product.sku);
-      if (kind === 'link') {
-        if (!product.url) throw new DemoError(`Producto de la demo sin link: ${name}`);
-        return `${name}: ${product.url}`;
-      }
-      return name;
+      return say;
     });
+    if (text?.includes('{')) throw new DemoError('Marca de producto mal escrita en un chat de la demo.');
     cited.push(skus);
     return text ?? null;
   });
@@ -445,7 +452,7 @@ async function insertConversation(
             skus.length
               ? JSON.stringify({
                   consulted: skus.map((sku) => ({ tool: 'ver_producto', sku })),
-                  cited: skus.map((sku) => ({ kind: 'link', sku })),
+                  cited: [],
                 })
               : null
           }::jsonb,
