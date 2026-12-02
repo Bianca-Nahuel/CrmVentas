@@ -309,6 +309,16 @@ export class AiReplyService {
         return { decision, runId, costUsd: charged?.costUsd };
       }
 
+      if (call.kind === 'error') {
+        // Salida inválida o cortada: se deriva. El motivo (rutas y códigos del schema o un texto fijo, nunca el
+        // contenido) queda en el log para poder diagnosticarlo.
+        this.logger.warn({
+          msg: 'ai-output-invalid',
+          conversationId: job.conversationId,
+          kind: call.error.kind,
+          detail: call.error.detail ?? null,
+        });
+      }
       const state = stateOf(snapshot!);
       const afterFieldsAsks = await this.countRuns(tx, job.conversationId, 'asked_fields');
       const output = call.kind === 'ok' ? call.result.parsed : null;

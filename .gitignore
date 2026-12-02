@@ -16,3 +16,6 @@ evals/resultados/
 apps/web/.angular/
 apps/web/test-results/
 apps/web/playwright-report/
+
+# Datos locales de herramientas de prueba (IDs de la base de desarrollo)
+*.local.json

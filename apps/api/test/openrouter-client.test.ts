@@ -328,11 +328,34 @@ describe('OpenRouterClient', () => {
       });
     });
 
-    it('si insiste con herramientas después del máximo → invalid_output', async () => {
-      const { instance } = client([toolCall('c1', '{"sku":"A"}'), toolCall('c2', '{"sku":"B"}')]);
+    it('si pide herramientas después del máximo, una vuelta de gracia: no las ejecuta y pide la respuesta final', async () => {
+      calls.length = 0;
+      const { instance, bodies } = client([
+        toolCall('c1', '{"sku":"A"}'),
+        toolCall('c2', '{"sku":"B"}'),
+        ok({ answer: 'con lo que encontré' }),
+      ]);
+      const result = await instance.complete(request({ tools: [tool as LlmTool], maxToolCalls: 1 }));
+      expect(result.parsed).toEqual({ answer: 'con lo que encontré' });
+      expect(calls).toEqual([{ sku: 'A' }]);
+      expect(result.toolCalls).toMatchObject([{ ok: true }, { ok: false }]);
+      const last = bodies[2]!.messages as { role: string; content: string }[];
+      expect(last.at(-2)!.content).toContain('tool_call_limit');
+      expect(last.at(-1)).toMatchObject({ role: 'user' });
+      expect(last.at(-1)!.content).toContain('Ya no quedan llamadas a herramientas');
+      expect(bodies[2]!.tool_choice).toBe('none');
+    });
+
+    it('si insiste con herramientas después de la vuelta de gracia → invalid_output con el motivo', async () => {
+      const { instance } = client([
+        toolCall('c1', '{"sku":"A"}'),
+        toolCall('c2', '{"sku":"B"}'),
+        toolCall('c3', '{"sku":"C"}'),
+      ]);
       const error = await failure(instance.complete(request({ tools: [tool as LlmTool], maxToolCalls: 1 })));
       expect(error.kind).toBe('invalid_output');
-      expect(error.charged?.costUsd).toBe('0.0002');
+      expect(error.detail).toBe('herramientas después del límite');
+      expect(error.charged?.costUsd).toBe('0.0003');
     });
   });
 

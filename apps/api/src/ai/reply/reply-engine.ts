@@ -97,10 +97,11 @@ export function prepareTurn(input: TurnInput, model: AllowedModel, catalog?: Tur
     tokensCostUsd(AI_MAX_OUTPUT_TOKENS, model.outputUsdPerMTok),
   );
   // Con herramientas, cada vuelta reenvía el prompt: se reserva para el máximo de vueltas del turno
-  // (MAX_TOOL_CALLS_PER_TURN + la respuesta final). Así, con corridas en paralelo, el consumo no supera el
-  // saldo más una sola corrida (tarea 008); el settle devuelve lo que no se usó.
+  // (MAX_TOOL_CALLS_PER_TURN + la vuelta de gracia si pide herramientas de más + la respuesta final). Así,
+  // con corridas en paralelo, el consumo no supera el saldo más una sola corrida (tarea 008); el settle
+  // devuelve lo que no se usó.
   const estimateUsd = catalog
-    ? addUsd(...Array.from({ length: MAX_TOOL_CALLS_PER_TURN + 1 }, () => oneCall))
+    ? addUsd(...Array.from({ length: MAX_TOOL_CALLS_PER_TURN + 2 }, () => oneCall))
     : oneCall;
   return {
     request,

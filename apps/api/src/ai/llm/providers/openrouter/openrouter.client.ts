@@ -22,6 +22,13 @@ const DEFAULT_BASE_URL = 'https://openrouter.ai/api/v1';
 export const FINAL_TOOL = 'entregar_turno';
 const FINAL_TOOL_DESCRIPTION =
   'Entrega el resultado final del turno. Llamala una sola vez, al final, cuando ya no necesites otras herramientas.';
+/**
+ * Vuelta de gracia: el modelo pidió herramientas después del límite. En vez de perder el turno (y derivar sin
+ * contestar), se le dice que no quedan y que conteste con lo que ya devolvieron. Va como mensaje user fuera de
+ * <conversacion>: tiene que ser SIEMPRE esta constante, sin interpolar nada (ni del cliente ni del catálogo).
+ */
+const NO_MORE_TOOLS_NOTE =
+  'Ya no quedan llamadas a herramientas en este turno. Respondé ahora con la salida final, usando solo lo que ya devolvieron las herramientas.';
 const FINAL_TOOL_NOTE = `Cuando tengas todo lo que necesitás, terminá llamando a la herramienta ${FINAL_TOOL} con la salida completa. No escribas texto fuera de las herramientas.`;
 
 /** Resultado de una herramienta: dato no confiable, escapado y delimitado como la conversación. */
@@ -96,6 +103,7 @@ export class OpenRouterClient implements LlmClient {
     let costSource: CostSource = 'provider';
     let respondedModel = request.model;
     const toolCalls: LlmToolCallRecord[] = [];
+    let graceUsed = false;
 
     const charged = () => ({
       usage: { ...usage },
@@ -186,7 +194,11 @@ export class OpenRouterClient implements LlmClient {
       const finalCall = finalTool ? calls.find((call) => call.function.name === FINAL_TOOL) : undefined;
       const otherCalls = calls.filter((call) => call.function.name !== FINAL_TOOL);
       if (otherCalls.length > 0) {
-        if (tools.length === 0 || (!finalTool && toolsExhausted)) fail('invalid_output');
+        if (tools.length === 0) fail('invalid_output', 'herramientas sin declarar');
+        if (!finalTool && toolsExhausted) {
+          if (graceUsed) fail('invalid_output', 'herramientas después del límite');
+          graceUsed = true;
+        }
         // Si vino la salida final junto con otras herramientas, se descarta: se escribió sin ver los
         // resultados. Igual hay que contestar cada tool_call (la API lo exige).
         messages.push({ role: 'assistant', content: choice!.message?.content ?? null, tool_calls: calls });
@@ -203,6 +215,7 @@ export class OpenRouterClient implements LlmClient {
           toolCalls.push(outcome.record);
           messages.push({ role: 'tool', tool_call_id: call.id, content: outcome.content });
         }
+        if (graceUsed && !finalTool) messages.push({ role: 'user', content: NO_MORE_TOOLS_NOTE });
         continue;
       }
       if (!finalCall && (finish === 'tool_calls' || calls.length > 0)) fail('invalid_output');
