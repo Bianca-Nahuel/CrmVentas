@@ -225,6 +225,20 @@
       "when": 1796185554765,
       "tag": "0031_creditos_ia_indice",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796188821713,
+      "tag": "0032_metricas_comerciales",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796189351117,
+      "tag": "0033_metricas_comerciales_permisos",
+      "breakpoints": true
     }
   ]
 }

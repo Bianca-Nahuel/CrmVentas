@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-12-02 (tarea 028, pantalla de Consumo)_
+_Última actualización: 2026-12-02 (tarea 029, Métricas comerciales)_
 
 > Esta rama (`claude/bandeja-y-leads`) sale de `claude/panel-angular-base`, que sale de `main`. El estado de
 > la tarea 010 del agente (rama `claude/hopeful-darwin-mfj88r`, decisiones #63–#67) no está acá: al mergear,
@@ -8,7 +8,13 @@ _Última actualización: 2026-12-02 (tarea 028, pantalla de Consumo)_
 
 ## Hecho
 
-- **Tarea 028 (pantalla de Consumo):** hecha el 2026-12-02 en la rama `claude/pantalla-consumo` (sale de `main` con el PR #6), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/028-pantalla-de-consumo.md` y la decisión #126.
+- **Tarea 029 (Métricas comerciales):** hecha el 2026-12-02 en la rama `claude/metricas-comerciales` (sale de `main` con el PR #7), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/029-metricas-comerciales.md`, la decisión #127 y la deuda de la 029.
+  - **Qué hay:** `GET /api/metrics/sales` (owner, admin y viewer) y la sección Métricas: embudo, por semana, por número, cómo terminan, por qué se derivan y productos más consultados. Rendimiento sigue siendo lo del equipo.
+  - **Migraciones 0032 y 0033:** ya aplicadas en la base local (la 0033 da el permiso de las columnas nuevas; sin ella se caía el refresco de métricas).
+  - **Verificación:** lint, typecheck y build OK; probado en el navegador con Cerámicos Demo; refresco de métricas probado como ventas_app; tests escritos (`apps/api/test/metrics-api.test.ts`, `metrics-format.spec.ts`) y **sin correr**.
+  - **Al commitear:** dejar afuera `.claude/launch.json` y `tools/panel-pruebas/`.
+
+- **Tarea 028 (pantalla de Consumo):** hecha el 2026-12-02; mergeada a `main` en el PR #7. Ver el "Resultado" en `docs/tareas/hechas/028-pantalla-de-consumo.md` y la decisión #126.
   - **Qué hay:** `GET /api/usage` (solo owner, solo créditos) y la sección Consumo del panel (mes, saldo, avisos y uso por origen y modelo). El playground ya no muestra el costo en USD.
   - **Verificación:** lint, typecheck y build OK; probado en el navegador con Cerámicos Demo; tests escritos (`apps/api/test/usage-api.test.ts`, `usage-format.spec.ts`) y **sin correr**.
   - **Revisores:** aprobaron los dos; los hallazgos se corrigieron.
@@ -134,7 +140,7 @@ _Última actualización: 2026-12-02 (tarea 028, pantalla de Consumo)_
 
 ## Siguiente
 
-- **Tareas 008 y 028:** correr `npm run test` (sobre todo `test/ai-billing.test.ts` y `test/usage-api.test.ts`) y agregar `AI_PLATFORM_DAILY_USD_CAP` al archivo de entorno local (hoy lo pasa `.claude/launch.json`). La 008 ya está en `main` (PR #6); la 028, commit y PR. Antes de desplegar: `db:migrate` (0029 a 0031), configurar la facturación de cada empresa con `admin:billing` y el límite de gasto en la clave de OpenRouter. Siguiente tarea natural: la 009 (claves propias).
+- **Tareas 008, 028 y 029:** correr `npm run test` (sobre todo `test/ai-billing.test.ts`, `test/usage-api.test.ts` y `test/metrics-api.test.ts`) y agregar `AI_PLATFORM_DAILY_USD_CAP` al archivo de entorno local (hoy lo pasa `.claude/launch.json`). La 008 y la 028 ya están en `main` (PR #6 y #7); la 029, commit y PR. Antes de desplegar: `db:migrate` (0029 a 0033). Antes de desplegar: `db:migrate` (0029 a 0031), configurar la facturación de cada empresa con `admin:billing` y el límite de gasto en la clave de OpenRouter. Siguiente tarea natural: la 009 (claves propias).
 - **Antes de desplegar la 027:** `db:migrate` (0026 a 0028).
 - **Deuda de la 027:** arreglar `catalog-db.test.ts:392`, escribir los tests de la tarea, pasar los límites en memoria a la base y decidir el presupuesto del bundle. Además, el extractor de Lecer de la empresa de prueba ya no encuentra el precio en la página (revisarlo con el probador del panel).
 
