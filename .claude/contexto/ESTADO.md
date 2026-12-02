@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-12-02 (tarea 030, alta de empresas y equipo)_
+_Última actualización: 2026-12-02 (tarea 031, demo de Lecer)_
 
 > Esta rama (`claude/bandeja-y-leads`) sale de `claude/panel-angular-base`, que sale de `main`. El estado de
 > la tarea 010 del agente (rama `claude/hopeful-darwin-mfj88r`, decisiones #63–#67) no está acá: al mergear,
@@ -8,7 +8,13 @@ _Última actualización: 2026-12-02 (tarea 030, alta de empresas y equipo)_
 
 ## Hecho
 
-- **Tarea 030 (alta de empresas y equipo):** hecha el 2026-12-02 en la rama `claude/equipo-y-empresas` (sale de `main` con el PR #8), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/030-alta-de-empresas-y-equipo.md`, la decisión #128 y la deuda de la 030.
+- **Tarea 031 (demo de Lecer para la presentación):** hecha el 2026-12-02, **sin commitear** (los cambios están sobre la rama ya mergeada `claude/waha-y-ajustes-panel`: commitear en una rama nueva desde `main`). Ver el "Resultado" en `docs/tareas/hechas/031-demo-lecer.md`, la decisión #129 y la deuda de la 031.
+  - **Qué hay:** `npm run db:demo [-- --reset]` arma la empresa Lecer (dueño, admin y dos vendedores @lecer.com.ar con la contraseña de desarrollo del seed), dos números, configuración del agente, el catálogo real con precios y 79 links nuevos, 25 conversaciones activas y 8 semanas de historial. Arreglo del panel: motivos de derivación sin nombre en Métricas.
+  - **Verificación:** corrida dos veces (no duplica) y con `--reset`; recorrido del panel como dueño y como vendedora; sin datos basura; lint OK; typecheck solo con el error previo de `inbox-reply.test.ts:317`. Tests sin correr (`metrics-format.spec.ts`).
+  - **Revisores:** aprobaron los dos; se corrigieron los IMPORTANTE y el MEDIO.
+  - **Al commitear:** dejar afuera `.claude/launch.json` y `tools/panel-pruebas/`.
+
+- **Tarea 030 (alta de empresas y equipo):** hecha el 2026-12-02; mergeada a `main` en el PR #9 (y el PR #10: WAHA 2026.11.1, spinner del QR y datos obtenidos en tarjetas). Ver el "Resultado" en `docs/tareas/hechas/030-alta-de-empresas-y-equipo.md`, la decisión #128 y la deuda de la 030.
   - **Qué hay:** `npm run admin:tenant` (empresa + owner + plan), sección **Equipo** (alta con contraseña temporal, rol, baja/reactivación, contraseña nueva) y **Mi cuenta** (cambiar contraseña). Un email que ya tiene cuenta no se suma desde el panel (lo resuelve soporte).
   - **Verificación:** lint, typecheck y build OK; probado a mano en el navegador; tests escritos (`team-api.test.ts`, `team-format.spec.ts`, ajustes en `auth-flow.test.ts` y `nav.spec.ts`) y **sin correr**.
   - **Revisores:** aprobaron los dos en la tercera ronda (seguridad marcó la toma de cuentas por email ajeno; corregido).
@@ -184,6 +190,7 @@ _Última actualización: 2026-12-02 (tarea 030, alta de empresas y equipo)_
 - Evals: siempre con `--max-usd`. Una corrida completa de la 006 con DeepSeek cuesta ~USD 0,07 y los 26 de catálogo ~USD 0,06. Correr sin `--rubro` ni `--case` también incluye los de catálogo. En Windows, TaskStop corta el shell pero no el proceso node: terminarlo por PID (para `dev:api`, el que escucha en el 3000) y esperar a que venza su registro en `pgboss.instance` antes de `npm run test`.
 - Tarea de endurecimiento de seguridad: ver las secciones de "Deuda" en `docs/decisiones.md`.
 
+- **Para la presentación:** `npm run db:demo` (o `-- --reset` para rearmarla) y entrar con `gustavo.ferraro@lecer.com.ar`. Para mostrar la IA en vivo, "Probar el agente" en Configuración del agente (usa la IA real y gasta créditos). Pedirle a Lecer el Excel corregido (deuda de la 031).
 - **Camino al MVP (orden propuesto):** despliegue a producción (compose con Caddy y HTTPS, backups a B2, `admin:*` habilitados en producción, rate limit en la base y nonce de la CSP), prueba real de punta a punta con WhatsApp, aviso al vendedor cuando la IA deriva y catálogo de Lecer (extractor y Excel limpio).
 
 ## Bloqueos / pendientes externos
