@@ -83,7 +83,7 @@ function errorCode(error: unknown): string | null {
             data-testid="create-channel"
           >
             @if (busy()) {
-              <app-icon [icon]="loadingIcon" [size]="16" />
+              <app-icon [icon]="loadingIcon" [size]="16" class="motion-safe:animate-spin" />
             }
             Continuar
           </button>
@@ -117,7 +117,7 @@ function errorCode(error: unknown): string | null {
               <app-icon [icon]="warningIcon" [size]="56" class="text-error" />
             }
             @default {
-              <app-icon [icon]="loadingIcon" [size]="40" class="text-primary" />
+              <app-icon [icon]="loadingIcon" [size]="40" class="text-primary motion-safe:animate-spin" />
             }
           }
         </div>
@@ -183,7 +183,7 @@ function errorCode(error: unknown): string | null {
               }
               @case ('qr') {
                 <p class="flex items-center gap-2 text-muted">
-                  <app-icon [icon]="loadingIcon" [size]="16" class="text-primary" />
+                  <app-icon [icon]="loadingIcon" [size]="16" class="text-primary motion-safe:animate-spin" />
                   Esperando el escaneo… El código se renueva solo.
                 </p>
               }
@@ -195,7 +195,7 @@ function errorCode(error: unknown): string | null {
               }
               @default {
                 <p class="flex items-center gap-2 text-muted">
-                  <app-icon [icon]="loadingIcon" [size]="16" class="text-primary" />
+                  <app-icon [icon]="loadingIcon" [size]="16" class="text-primary motion-safe:animate-spin" />
                   Preparando el código…
                 </p>
               }

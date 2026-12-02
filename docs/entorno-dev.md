@@ -123,7 +123,7 @@ a escanear el QR:
 npm run dev:sync-channel-webhook -- --session ch_<id>
 ```
 
-La imagen de WAHA está fijada a `devlikeapro/waha:latest-2026.8.1`.
+La imagen de WAHA está fijada a `devlikeapro/waha:latest-2026.11.1`.
 
 ### Enviar un mensaje de prueba
 
