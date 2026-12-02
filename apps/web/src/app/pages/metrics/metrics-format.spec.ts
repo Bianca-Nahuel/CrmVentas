@@ -24,6 +24,13 @@ describe('reasonLabel', () => {
     expect(reasonLabel('blocked:price')).toBe('Respuesta frenada por un control');
   });
 
+  it('todos los disparadores predefinidos tienen nombre (no la clave cruda)', () => {
+    expect(reasonLabel('price_negotiation')).toBe('Quiso negociar el precio');
+    expect(reasonLabel('complaint')).toBe('Hizo un reclamo');
+    expect(reasonLabel('frustration')).toBe('Se mostró molesto');
+    expect(reasonLabel('cannot_answer')).toBe('El asistente no tenía la respuesta');
+  });
+
   it('reglas propias y aclaraciones', () => {
     expect(reasonLabel('custom_obra_grande')).toBe('Regla propia: obra grande');
     expect(reasonLabel('availability:incompleto')).toBe(
