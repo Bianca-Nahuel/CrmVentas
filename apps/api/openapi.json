@@ -1900,6 +1900,184 @@
           "createdAt"
         ]
       },
+      "TenantUsage": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "currentMonth": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            }
+          },
+          "configured": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "platform",
+              "byok",
+              null
+            ]
+          },
+          "hardLimit": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "monthlyCredits": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "alertThresholdPct": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "credits": {
+            "$ref": "#/components/schemas/UsageCredits"
+          },
+          "usedPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageAlert"
+            }
+          },
+          "bySource": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageBySource"
+            }
+          }
+        },
+        "required": [
+          "month",
+          "currentMonth",
+          "months",
+          "configured",
+          "mode",
+          "hardLimit",
+          "monthlyCredits",
+          "alertThresholdPct",
+          "credits",
+          "usedPct",
+          "alerts",
+          "bySource"
+        ]
+      },
+      "UsageCredits": {
+        "type": "object",
+        "properties": {
+          "granted": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "adjusted": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "assigned": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "used": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "reserved": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "balance": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          }
+        },
+        "required": [
+          "granted",
+          "adjusted",
+          "assigned",
+          "used",
+          "reserved",
+          "balance"
+        ]
+      },
+      "UsageAlert": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "warning",
+              "exhausted"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "level",
+          "createdAt"
+        ]
+      },
+      "UsageBySource": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "playground",
+              "review",
+              "digest"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "runs": {
+            "type": "integer"
+          },
+          "credits": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          }
+        },
+        "required": [
+          "source",
+          "model",
+          "runs",
+          "credits"
+        ]
+      },
       "ImportPreview": {
         "type": "object",
         "properties": {
@@ -3252,12 +3430,6 @@
                   "string",
                   "null"
                 ]
-              },
-              "costUsd": {
-                "type": [
-                  "string",
-                  "null"
-                ]
               }
             },
             "required": [
@@ -3272,8 +3444,7 @@
               "handoffSummary",
               "blocked",
               "catalog",
-              "model",
-              "costUsd"
+              "model"
             ]
           },
           "state": {
@@ -6131,6 +6302,110 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReviewDigestList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error con un código estable (code) y, en las validaciones, la ruta de cada campo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usage": {
+      "get": {
+        "operationId": "getUsage",
+        "tags": [
+          "panel"
+        ],
+        "summary": "Consumo de créditos de IA de la empresa en un mes (solo el owner)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            },
+            "required": false,
+            "name": "month",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantUsage"
                 }
               }
             }

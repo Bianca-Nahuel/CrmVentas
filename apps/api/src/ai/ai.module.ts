@@ -8,6 +8,7 @@ import { TenantConfigService } from './config/tenant-config.service.js';
 import { BillingHourlyWorker } from './billing/billing-hourly.worker.js';
 import { AiUsageService } from './billing/ai-usage.service.js';
 import { CreditBudgetGuard } from './billing/credit-budget-guard.js';
+import { UsageController } from './billing/usage.controller.js';
 import { AI_BUDGET_GUARD } from './llm/budget-guard.js';
 import { LLM_CLIENT_FACTORY, PlatformLlmClientFactory } from './llm/llm-client.factory.js';
 import { AiReplyService } from './reply/ai-reply.service.js';
@@ -20,7 +21,7 @@ import { AiReplyWorker } from './reply/ai-reply.worker.js';
  */
 @Module({
   imports: [OutboundModule, CatalogModule],
-  controllers: [AgentConfigController],
+  controllers: [AgentConfigController, UsageController],
   providers: [
     AgentConfigService,
     PlaygroundService,

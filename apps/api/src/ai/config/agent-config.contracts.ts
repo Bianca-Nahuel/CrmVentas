@@ -187,7 +187,6 @@ export const playgroundResultSchema = z
       blocked: z.string().nullable(),
       catalog: z.object({ consulted: z.array(z.string()), cited: z.array(z.string()) }).nullable(),
       model: z.string().nullable(),
-      costUsd: z.string().nullable(),
     }),
     state: playgroundStateSchema,
     turnsLastHour: z.number().int(),

@@ -1,6 +1,6 @@
 // Consultas del libro de créditos (tarea 008). Todas corren dentro de una transacción de ventas_app con la
 // empresa activa (RLS): el período y los montos se calculan en SQL, con numeric, nunca con float.
-import { sql } from 'drizzle-orm';
+import { sql, type SQL } from 'drizzle-orm';
 import type { AppTx } from '../../db/tenant-context.js';
 
 /** Valor de 1 crédito: USD 0,001 de costo del modelo (antes del margen). */
@@ -63,8 +63,8 @@ export async function currentPeriod(tx: AppTx): Promise<string> {
   return period;
 }
 
-/** Créditos que cuesta un monto en USD con el margen de la empresa (4 decimales, como la columna). */
-export function creditsFor(usd: string, markup: string) {
+/** Créditos que cuesta un monto en USD con el margen de la empresa (4 decimales, como la columna). Acepta valores o expresiones SQL. */
+export function creditsFor(usd: string | SQL, markup: string | SQL) {
   return sql`round(${usd}::numeric / ${CREDIT_USD}::numeric * ${markup}::numeric, 4)`;
 }
 

@@ -306,7 +306,6 @@ export class PlaygroundService {
             }
           : null,
         model: charged?.model ?? selection.model.id,
-        costUsd: charged?.costUsd ?? null,
       },
       state,
       turnsLastHour: turnsLastHour + 1,

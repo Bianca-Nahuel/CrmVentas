@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-_Última actualización: 2026-12-02 (tarea 008, créditos y control de gasto)_
+_Última actualización: 2026-12-02 (tarea 028, pantalla de Consumo)_
 
 > Esta rama (`claude/bandeja-y-leads`) sale de `claude/panel-angular-base`, que sale de `main`. El estado de
 > la tarea 010 del agente (rama `claude/hopeful-darwin-mfj88r`, decisiones #63–#67) no está acá: al mergear,
@@ -8,7 +8,13 @@ _Última actualización: 2026-12-02 (tarea 008, créditos y control de gasto)_
 
 ## Hecho
 
-- **Tarea 008 (créditos y control de gasto de la IA):** hecha el 2026-12-02 en la rama `claude/creditos-gasto` (sale de `main` con el PR #5), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/008-creditos-y-control-de-gasto.md`, las decisiones #118 a #125 y la deuda de la 008.
+- **Tarea 028 (pantalla de Consumo):** hecha el 2026-12-02 en la rama `claude/pantalla-consumo` (sale de `main` con el PR #6), **sin commitear**. Ver el "Resultado" en `docs/tareas/hechas/028-pantalla-de-consumo.md` y la decisión #126.
+  - **Qué hay:** `GET /api/usage` (solo owner, solo créditos) y la sección Consumo del panel (mes, saldo, avisos y uso por origen y modelo). El playground ya no muestra el costo en USD.
+  - **Verificación:** lint, typecheck y build OK; probado en el navegador con Cerámicos Demo; tests escritos (`apps/api/test/usage-api.test.ts`, `usage-format.spec.ts`) y **sin correr**.
+  - **Revisores:** aprobaron los dos; los hallazgos se corrigieron.
+  - **Al commitear:** dejar afuera `.claude/launch.json` y `tools/panel-pruebas/`.
+
+- **Tarea 008 (créditos y control de gasto de la IA):** hecha el 2026-12-02; mergeada a `main` en el PR #6 (junto con sacar el extractor de Catálogo → Configuración). Ver el "Resultado" en `docs/tareas/hechas/008-creditos-y-control-de-gasto.md`, las decisiones #118 a #125 y la deuda de la 008.
   - **Qué hay:** `tenant_ai_billing`, libro `ai_credit_ledger` solo de agregado y `ai_billing_alerts`; `CreditBudgetGuard` (lock por empresa, tope global `AI_PLATFORM_DAILY_USD_CAP`, avisos del 80 % y 100 %); trabajo `ai-billing-hourly` (grant mensual y reservas huérfanas); `npm run admin:billing`, `admin:credits` (como `ventas_owner`) y `ai:usage`.
   - **Migraciones 0029 a 0031:** ya aplicadas en la base local. El seed da 50.000 créditos por mes a las empresas de prueba (ya corrido).
   - **`AI_PLATFORM_DAILY_USD_CAP` es obligatoria con `AI_ENABLED=true`:** el usuario tiene que agregarla a su archivo de entorno local (en `.env.example` está con 20); sin ella la API no arranca.
@@ -128,7 +134,7 @@ _Última actualización: 2026-12-02 (tarea 008, créditos y control de gasto)_
 
 ## Siguiente
 
-- **Tarea 008:** correr `npm run test` (sobre todo `test/ai-billing.test.ts`), agregar `AI_PLATFORM_DAILY_USD_CAP` al archivo de entorno local, commit y PR. Antes de desplegar: `db:migrate` (0029 a 0031), configurar la facturación de cada empresa con `admin:billing` y el límite de gasto en la clave de OpenRouter. Siguiente tarea natural: la 009 (claves propias).
+- **Tareas 008 y 028:** correr `npm run test` (sobre todo `test/ai-billing.test.ts` y `test/usage-api.test.ts`) y agregar `AI_PLATFORM_DAILY_USD_CAP` al archivo de entorno local (hoy lo pasa `.claude/launch.json`). La 008 ya está en `main` (PR #6); la 028, commit y PR. Antes de desplegar: `db:migrate` (0029 a 0031), configurar la facturación de cada empresa con `admin:billing` y el límite de gasto en la clave de OpenRouter. Siguiente tarea natural: la 009 (claves propias).
 - **Antes de desplegar la 027:** `db:migrate` (0026 a 0028).
 - **Deuda de la 027:** arreglar `catalog-db.test.ts:392`, escribir los tests de la tarea, pasar los límites en memoria a la base y decidir el presupuesto del bundle. Además, el extractor de Lecer de la empresa de prueba ya no encuentra el precio en la página (revisarlo con el probador del panel).
 
