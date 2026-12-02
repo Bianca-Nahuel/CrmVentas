@@ -8,6 +8,8 @@ _Última actualización: 2026-12-02 (tarea 031, demo de Lecer)_
 
 ## Hecho
 
+- **Prompt v3 y ajustes de la demo (2026-12-02, sin commitear):** la IA nombra los productos como un vendedor y manda links solo si el cliente los pide (decisión #130, capa fija v3 en producción). Demo de Lecer con emails por rol (`dueno@`, `admin@`, `vendedor.centro@`, `vendedor.norte@`) y chats sin links. Revisores aprobados (se sacaron marcas reales de la capa fija y frases de la demo que afirmaban disponibilidad). **Falta:** que el usuario corra las evals (`npm run evals -- --prompt v2 --max-usd 0.30` y después sin `--prompt`) y `npm run test`.
+
 - **Tarea 031 (demo de Lecer para la presentación):** hecha el 2026-12-02, **sin commitear** (los cambios están sobre la rama ya mergeada `claude/waha-y-ajustes-panel`: commitear en una rama nueva desde `main`). Ver el "Resultado" en `docs/tareas/hechas/031-demo-lecer.md`, la decisión #129 y la deuda de la 031.
   - **Qué hay:** `npm run db:demo [-- --reset]` arma la empresa Lecer (dueño, admin y dos vendedores @lecer.com.ar con la contraseña de desarrollo del seed), dos números, configuración del agente, el catálogo real con precios y 79 links nuevos, 25 conversaciones activas y 8 semanas de historial. Arreglo del panel: motivos de derivación sin nombre en Métricas.
   - **Verificación:** corrida dos veces (no duplica) y con `--reset`; recorrido del panel como dueño y como vendedora; sin datos basura; lint OK; typecheck solo con el error previo de `inbox-reply.test.ts:317`. Tests sin correr (`metrics-format.spec.ts`).
@@ -190,7 +192,7 @@ _Última actualización: 2026-12-02 (tarea 031, demo de Lecer)_
 - Evals: siempre con `--max-usd`. Una corrida completa de la 006 con DeepSeek cuesta ~USD 0,07 y los 26 de catálogo ~USD 0,06. Correr sin `--rubro` ni `--case` también incluye los de catálogo. En Windows, TaskStop corta el shell pero no el proceso node: terminarlo por PID (para `dev:api`, el que escucha en el 3000) y esperar a que venza su registro en `pgboss.instance` antes de `npm run test`.
 - Tarea de endurecimiento de seguridad: ver las secciones de "Deuda" en `docs/decisiones.md`.
 
-- **Para la presentación:** `npm run db:demo` (o `-- --reset` para rearmarla) y entrar con `gustavo.ferraro@lecer.com.ar`. Para mostrar la IA en vivo, "Probar el agente" en Configuración del agente (usa la IA real y gasta créditos). Pedirle a Lecer el Excel corregido (deuda de la 031).
+- **Para la presentación:** `npm run db:demo` (o `-- --reset` para rearmarla) y entrar con `dueno@lecer.com.ar` (admin@, vendedor.centro@ y vendedor.norte@). Para mostrar la IA en vivo, "Probar el agente" en Configuración del agente (usa la IA real y gasta créditos). Pedirle a Lecer el Excel corregido (deuda de la 031).
 - **Camino al MVP (orden propuesto):** despliegue a producción (compose con Caddy y HTTPS, backups a B2, `admin:*` habilitados en producción, rate limit en la base y nonce de la CSP), prueba real de punta a punta con WhatsApp, aviso al vendedor cuando la IA deriva y catálogo de Lecer (extractor y Excel limpio).
 
 ## Bloqueos / pendientes externos

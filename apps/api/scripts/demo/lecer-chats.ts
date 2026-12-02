@@ -1,6 +1,6 @@
 // Conversaciones activas de la demo de Lecer (tarea 031), escritas a mano. Clientes, teléfonos y chats son
-// INVENTADOS. Los productos son del catálogo real: {link:Nombre} se reemplaza por el link del producto y
-// {cita:Nombre} lo marca como citado sin link (los dos cuentan para el top de productos de Métricas).
+// INVENTADOS. Los productos son del catálogo real: {cita:Nombre exacto|cómo lo dice} muestra el texto natural
+// (tipo de producto, marca, color, medida; sin links) y cuenta el producto para el top de Métricas.
 // Tiempos en minutos de horario de atención hacia atrás desde que corre el script (ver businessClock en
 // demo-lecer.ts): así los tiempos de respuesta se ven reales aunque el script corra de noche.
 
@@ -57,13 +57,13 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         94,
-        '¡Hola! Sí, tenemos varios. Uno muy elegido es este: {link:Porcelanato Bare Gris 1era 60x60 Rectificado}\n¿Cuántos m² necesitás, más o menos?',
+        '¡Hola! Uno de los más elegidos es {cita:Porcelanato Bare Gris 1era 60x60 Rectificado|el Bare gris de San Lorenzo, en 60x60}, que queda muy prolijo.\n¿Cuántos m² necesitás, más o menos?',
       ],
       ['c', 80, 'Son 38 m2 más o menos. Me encanta ese! Lo necesito para este mes'],
       [
         'ia',
         79,
-        'Buenísimo. Para 38 m² sumale un 10 % por los cortes. Para colocarlo te recomiendo {link:Klaukol Porcellanato Fluido 30kg}, {link:Pastina Gris Claro Performance 1kg} y sistema de nivelación (clips y cuñas) para que el 60x60 quede bien parejo. ¿Lo retirás o necesitás envío?',
+        'Buenísimo. Para 38 m² sumale un 10 % por los cortes. Para colocarlo te recomiendo {cita:Klaukol Porcellanato Fluido 30kg|el Klaukol para porcelanato, que viene en bolsa de 30 kilos}, {cita:Pastina Gris Claro Performance 1kg|pastina Klaukol gris claro} y sistema de nivelación con clips y cuñas para que el 60x60 quede bien parejo. ¿Lo retirás o necesitás envío?',
       ],
       ['c', 30, 'Envío a Los Troncos. Me lo pueden reservar así lo pago mañana?'],
       ['ia', 29, HANDOFF],
@@ -81,13 +81,13 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         3 * H + 9,
-        '¡Hola Martín! Tenemos cerámicos y porcelanatos para pared y piso. ¿Cuántos m² son entre piso y paredes, más o menos?',
+        '¡Hola Martín! Trabajamos cerámicos y porcelanatos para pared y piso. ¿Cuántos m² son entre piso y paredes, más o menos?',
       ],
       ['c', 2 * H, 'Unos 18 entre piso y paredes'],
       [
         'ia',
         2 * H - 1,
-        'Para un baño de ese tamaño queda muy lindo este: {link:Cerámica Snow 1era 30x62 Rectificado}. Si te gusta, para pared va bien {link:Klaukol Blanco Pro 30kg} y para terminar las esquinas un guardacanto como {link:Guardacanto Quadra Color Arena Stone 10x2500 3428txa Aluminio}. ¿Para cuándo lo necesitás?',
+        'Para un baño de ese tamaño te recomiendo {cita:Cerámica Snow 1era 30x62 Rectificado|la cerámica Snow blanca de 30x62}. Si te gusta, para pared va bien {cita:Klaukol Blanco Pro 30kg|el Klaukol blanco de 30 kilos} y para terminar las esquinas {cita:Guardacanto Quadra Color Arena Stone 10x2500 3428txa Aluminio|un guardacanto de aluminio color arena}. ¿Para cuándo lo necesitás?',
       ],
     ],
   },
@@ -114,7 +114,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         5 * H - 1,
-        '¡Hola Lucía! Jaja, entiendo. Te paso dos opciones claras: {link:Porcelanato City Marfil Fit 1era 58x58 Rectificado} y {link:Porcelanato Pietra Natura Sabbia 1era 80x80 Rectificado}. ¿Para cuándo lo necesitás?',
+        '¡Hola Lucía! Jaja, entiendo. Te paso dos opciones claras: {cita:Porcelanato City Marfil Fit 1era 58x58 Rectificado|el City marfil de San Lorenzo, en 58x58}, o {cita:Porcelanato Pietra Natura Sabbia 1era 80x80 Rectificado|el Pietra Natura color arena, en 80x80}. ¿Para cuándo lo necesitás?',
       ],
       [
         'c',
@@ -167,7 +167,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'v',
         2 * D + H,
-        'Hola Jorge, soy Diego. Para obra te conviene el {cita:Porcelanato Clinker Gris 1era 80x80 Rectificado}, que tenemos con buen volumen. Te preparo la propuesta con pegamento, pastina y nivelación incluidos.',
+        'Hola Jorge, soy Diego. Para obra te conviene {cita:Porcelanato Clinker Gris 1era 80x80 Rectificado|el Clinker gris de 80x80}, que tenemos con buen volumen. Te preparo la propuesta con pegamento, pastina y nivelación incluidos.',
       ],
       ['c', 2 * D, 'Perfecto, mandame todo por acá así lo veo con el arquitecto'],
       ['v', D + 5 * H, 'Te mandé la propuesta por mail. Cualquier cosa me escribís por acá.'],
@@ -203,7 +203,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         34,
-        '¡Dale! Para quincho conviene un porcelanato resistente y antideslizante, como {link:Porcelanato Rocca Black Grip 1era 80x80 Rectificado}. ¿Cuántos m² son, más o menos?',
+        '¡Dale! Para quincho conviene un porcelanato resistente y antideslizante, como {cita:Porcelanato Rocca Black Grip 1era 80x80 Rectificado|el Rocca negro de Vite, en 80x80, que tiene terminación grip}. ¿Cuántos m² son, más o menos?',
       ],
     ],
   },
@@ -230,7 +230,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         D + 6 * H - 1,
-        '¡Hola Florencia! Acá lo tenés: {link:Porcelanato Suburban Light Grey Nat 1era 60x120 Rectificado}. Para 60x120 te recomiendo {link:Klaukol Porcellanato Fluido 30kg} y sistema de nivelación, que en formatos grandes es clave. ¿Cuántos m² necesitás?',
+        '¡Hola Florencia! {cita:Porcelanato Suburban Light Grey Nat 1era 60x120 Rectificado|El Suburban gris claro de Vite} viene en 60x120 y queda muy lindo en ambientes grandes. Para ese formato te recomiendo {cita:Klaukol Porcellanato Fluido 30kg|Klaukol para porcelanato} y sistema de nivelación, que en formatos grandes es clave. ¿Cuántos m² necesitás?',
       ],
       ['c', D + 5 * H, 'Son 60 m2, toda la planta baja. Si llevo todo me hacen algún descuento?'],
       ['ia', D + 5 * H - 1, HANDOFF],
@@ -254,13 +254,13 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         4 * H + 29,
-        '¡Hola! Para exterior te recomiendo este, que es antideslizante: {link:Porcelanato Natura Out Ivory 1era 60x120 Rectificado}. ¿Cuántos m² son?',
+        '¡Hola! Para exterior te recomiendo {cita:Porcelanato Natura Out Ivory 1era 60x120 Rectificado|el Natura Out marfil de Vite, en 60x120}, que es para exterior y no resbala. ¿Cuántos m² son?',
       ],
       ['c', 4 * H, '25 m2. Me lo mandan?'],
       [
         'ia',
         4 * H - 1,
-        'Sí, hacemos envíos con camión propio. Para exterior va {link:Klaukol Flex 30kg} y una pastina como {link:Pastina Boreal Clásica 5kg}. ¿En qué zona sería la entrega?',
+        'Sí, hacemos envíos con camión propio. Para exterior va {cita:Klaukol Flex 30kg|el Klaukol Flex de 30 kilos} y {cita:Pastina Boreal Clásica 5kg|pastina Klaukol color boreal, en bolsa de 5 kilos}. ¿En qué zona sería la entrega?',
       ],
     ],
   },
@@ -320,7 +320,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         D + 2 * H - 1,
-        '¡Hola Andrea! Para galería va muy bien un porcelanato para exterior como {link:Porcelanato Natura Out Ivory 1era 60x120 Rectificado}. Si querés verlo colocado, tenemos ambientes armados en el showroom de Casa Central. ¿Cuántos m² son?',
+        '¡Hola Andrea! Para galería va muy bien un porcelanato para exterior como {cita:Porcelanato Natura Out Ivory 1era 60x120 Rectificado|el Natura Out marfil de Vite, en 60x120}. Si querés verlo colocado, tenemos ambientes armados en el showroom de Casa Central. ¿Cuántos m² son?',
       ],
       ['c', D + H, 'Todavía no medimos, te escribo cuando tenga las medidas'],
       ['ia', D + H - 1, '¡Dale! Medí largo por ancho y sumale un 10 % por los cortes. Acá estamos.'],
@@ -339,7 +339,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         3 * D + 4 * H - 1,
-        '¡Hola! Acá tenés el precio actualizado: {link:Porcelanato Bare Gris 1era 60x60 Rectificado}. ¿Para qué ambiente es y cuántos m²?',
+        '¡Hola! {cita:Porcelanato Bare Gris 1era 60x60 Rectificado|El Bare gris de San Lorenzo, en 60x60}, muy buena elección. ¿Para qué ambiente es y cuántos m²? Así te paso el total.',
       ],
       ['c', 3 * D + 3 * H, 'Baño, 9 m2. Me pueden hacer algo mejor de precio?'],
       ['ia', 3 * D + 3 * H - 1, HANDOFF],
@@ -367,7 +367,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         39,
-        '¡Hola Mariana! Sí, es este: {link:Porcelanato Clinker Gris 1era 80x80 Rectificado}. ¿Para qué ambiente es y cuántos m²?',
+        '¡Hola Mariana! {cita:Porcelanato Clinker Gris 1era 80x80 Rectificado|El Clinker gris en 80x80} va muy bien para mucho tránsito. ¿Para qué ambiente es y cuántos m²?',
       ],
       ['c', 26, 'Es para un local comercial, 45 m2. Hay stock para esta semana?'],
       ['ia', 25, HANDOFF],
@@ -393,7 +393,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         8 * H - 1,
-        '¡Hola Silvina! Este tiene ese estilo: {link:Cerámica Brick Sand 1era 34x58}. ¿Cuántos m² son, más o menos?',
+        '¡Hola Silvina! Te recomiendo {cita:Cerámica Brick Sand 1era 34x58|la cerámica Brick color arena, en 34x58}, que tiene ese estilo de ladrillito. ¿Cuántos m² son, más o menos?',
       ],
       ['c', 7 * H + 30, 'Unos 12. Lo puedo ver con alguien? Quiero estar segura del color'],
       ['ia', 7 * H + 29, HANDOFF],
@@ -416,13 +416,13 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         2 * H + 14,
-        '¡Hola Hernán! Un vanitory muy pedido es {link:Nouveau Tabaco Vanitory Bacha Loza 60 Cm 3ag (conjunto)}, y para la ducha {link:Margot Lever Bañera C/t}. ¿Para cuándo lo necesitás?',
+        '¡Hola Hernán! Un vanitory muy pedido es {cita:Nouveau Tabaco Vanitory Bacha Loza 60 Cm 3ag (conjunto)|el Nouveau de Watervan color tabaco, de 60 cm con bacha de loza}, y para la ducha {cita:Margot Lever Bañera C/t|la grifería Margot de FV}. ¿Para cuándo lo necesitás?',
       ],
       ['c', 2 * H, 'Para fin de mes. Y el piso también lo tengo que comprar'],
       [
         'ia',
         2 * H - 1,
-        '¡Genial! Para el piso del baño queda muy bien {link:Porcelanato City Marfil Fit 1era 58x58 Rectificado}, con {link:Klaukol Porcellanato Fluido 30kg} y pastina al tono. ¿Cuántos m² tiene el baño?',
+        '¡Genial! Para el piso del baño queda muy bien {cita:Porcelanato City Marfil Fit 1era 58x58 Rectificado|el City marfil de 58x58}, con {cita:Klaukol Porcellanato Fluido 30kg|Klaukol para porcelanato} y pastina al tono. ¿Cuántos m² tiene el baño?',
       ],
     ],
   },
@@ -443,7 +443,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         9 * H - 1,
-        '¡Hola! Perfecto: {link:Porcelanato City Marfil Fit 1era 58x58 Rectificado}. Para 22 m² sumale un 10 % por los cortes. Te recomiendo también {link:Klaukol Porcellanato Fluido 30kg} y {link:Pastina Marfil Performance 1kg}. ¿Lo retirás o necesitás envío?',
+        '¡Hola! Perfecto, {cita:Porcelanato City Marfil Fit 1era 58x58 Rectificado|el City marfil} es un golazo para dormitorio. Para 22 m² sumale un 10 % por los cortes. Te recomiendo también {cita:Klaukol Porcellanato Fluido 30kg|Klaukol para porcelanato} y {cita:Pastina Marfil Performance 1kg|pastina Klaukol marfil}. ¿Lo retirás o necesitás envío?',
       ],
       ['c', 8 * H + 30, 'Lo retiro. Cómo hago para pagarlo?'],
       ['ia', 8 * H + 29, HANDOFF],
@@ -468,7 +468,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         D + 4 * H - 1,
-        '¡Hola Ezequiel! Para el borde tenemos las piezas atérmicas Brisas, como {link:Brisas Cuña Concava Radio 1 Atermico}, y para las juntas {link:Pastina Atérmicos Marfil Bb045p 5kg}. ¿Cuántos metros lineales de borde son?',
+        '¡Hola Ezequiel! Para el borde van muy bien {cita:Brisas Cuña Concava Radio 1 Atermico|los bordes atérmicos Brisas}, que no levantan temperatura, y para las juntas {cita:Pastina Atérmicos Marfil Bb045p 5kg|pastina para atérmicos color marfil, de 5 kilos}. ¿Cuántos metros lineales de borde son?',
       ],
       ['c', D + 3 * H, 'No sé, la pileta es de 8x4. Mañana mido bien'],
     ],
@@ -515,7 +515,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         2 * H + 29,
-        '¡Hola Federico! Para oficinas queda muy bien {link:Porcelanato Suburban Light Grey Nat 1era 60x120 Rectificado}. Para ese formato van {link:Klaukol Porcellanato Fluido 30kg} y sistema de nivelación con clips y cuñas. ¿Para cuándo lo necesitan?',
+        '¡Hola Federico! Para oficinas queda muy bien {cita:Porcelanato Suburban Light Grey Nat 1era 60x120 Rectificado|el Suburban gris claro de Vite, en 60x120}. Para ese formato van {cita:Klaukol Porcellanato Fluido 30kg|Klaukol para porcelanato} y sistema de nivelación con clips y cuñas. ¿Para cuándo lo necesitan?',
       ],
       ['c', 2 * H + 10, 'Lo antes posible. Me puede llamar alguien?'],
       ['ia', 2 * H + 9, HANDOFF],
@@ -549,7 +549,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         5 * H + 19,
-        '¡Hola Tomás! Acá la tenés: {link:Pastina Gris Plomo Performance 1kg}. ¿La retirás por el local?',
+        '¡Hola Tomás! Para eso te sirve {cita:Pastina Gris Plomo Performance 1kg|la pastina Klaukol gris plomo, que viene en bolsita de 1 kilo}. ¿La retirás por el local?',
       ],
       ['c', 5 * H, 'Sí, paso hoy'],
       ['ia', 5 * H - 1, '¡Perfecto! Te esperamos en la Sucursal Norte, Av. Constitución 5400, hasta las 18.'],
@@ -568,13 +568,13 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         4 * D - 1,
-        '¡Hola Gisela! Acá lo tenés: {link:Porcelanato Pietra Natura Sabbia 1era 80x80 Rectificado}. ¿Para qué ambiente y cuántos m²?',
+        '¡Hola Gisela! {cita:Porcelanato Pietra Natura Sabbia 1era 80x80 Rectificado|El Pietra Natura color arena de 80x80} es de los más lindos para living. ¿Para qué ambiente y cuántos m²?',
       ],
       ['c', 4 * D - 30, 'Living, 28 m2'],
       [
         'ia',
         4 * D - 31,
-        'Para 80x80 te recomiendo {link:Klaukol Porcellanato Fluido 30kg} y nivelación con clips y cuñas. ¿Lo retirás o necesitás envío?',
+        'Para 80x80 te recomiendo {cita:Klaukol Porcellanato Fluido 30kg|Klaukol para porcelanato} y nivelación con clips y cuñas. ¿Lo retirás o necesitás envío?',
       ],
     ],
   },
@@ -595,7 +595,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         59,
-        'Te paso uno beige muy lindo: {link:Porcelanato Pietra Natura Sabbia 1era 80x80 Rectificado}. Si querés verlo colocado, en el showroom de Casa Central lo tenemos armado.',
+        'Hay uno beige muy lindo: {cita:Porcelanato Pietra Natura Sabbia 1era 80x80 Rectificado|el Pietra Natura color arena, en 80x80}. Si querés verlo colocado, está armado en el showroom de Casa Central.',
       ],
     ],
   },
@@ -616,7 +616,7 @@ export const DEMO_CHATS: DemoChat[] = [
       [
         'ia',
         11,
-        'Tenemos estas: {link:Loseta Granitica Recta 64 Panes Gris Bardiglio C124-ar 40x40}. ¿Cuántos m² es el patio?',
+        'Para patio te recomiendo {cita:Loseta Granitica Recta 64 Panes Gris Bardiglio C124-ar 40x40|las losetas graníticas grises de Blangino, de 40x40}. ¿Cuántos m² es el patio?',
       ],
     ],
   },

@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { routeModel } from '../src/ai/llm/llm-client.factory.js';
 import { buildOutputSchema } from '../src/ai/prompts/v2/output-schema.js';
 import { buildPrompt } from '../src/ai/prompts/v2/index.js';
+import { buildPrompt as buildPromptV3, PROMPT_VERSION } from '../src/ai/prompts/v3/index.js';
 import { decide } from '../src/ai/reply/decide.js';
 import { parseMarkers } from '../src/ai/reply/markers.js';
 import { buildCheckContext, checkReply, numbersIn } from '../src/ai/reply/output-checks.js';
@@ -574,7 +575,9 @@ describe('marcas y controles de salida', () => {
     // Lo que no es la unidad repetida queda: otra línea, otra palabra.
     expect(
       checkReply('Está a {{precio:CER-001:lista}}\npor m² se calculan las cajas.', checks(s)),
-    ).toMatchObject({ reply: 'Está a $37.290 por m²\npor m² se calculan las cajas. Precio sujeto a cambios.' });
+    ).toMatchObject({
+      reply: 'Está a $37.290 por m²\npor m² se calculan las cajas. Precio sujeto a cambios.',
+    });
     expect(checkReply('Está a {{precio:CER-001:lista}} por metro de pared.', checks(s))).toMatchObject({
       reply: 'Está a $37.290 por m² por metro de pared. Precio sujeto a cambios.',
     });
@@ -765,6 +768,30 @@ describe('configuración del catálogo', () => {
     ).toBe(false);
     expect(parse({ ...catalogConfig(), price_source: 'otra' })).toBe(false);
     expect(catalogConfig().price_source).toBe('web');
+  });
+});
+
+describe('prompt v3', () => {
+  it('nombra los productos como un vendedor y manda links solo si el cliente los pide', () => {
+    const prompt = buildPromptV3({
+      config: testConfig([], { catalog: catalogConfig() as never }),
+      local: { date: '2026-10-27', time: '11:00', dayName: 'martes', weekday: 'tue', minutes: 660 } as never,
+      isOpen: true,
+      state: {
+        extracted: {},
+        discovered: [],
+        lastScore: null,
+        counters: { qualificationTurns: 0, hotTurns: 0, suggestionsCount: 0, afterFieldsAsks: 0 },
+      },
+      history: [],
+    });
+    expect(PROMPT_VERSION).toBe('v3');
+    expect(prompt.system).toContain('REGLAS FIJAS (v3)');
+    expect(prompt.system).toContain('CÓMO NOMBRAR LOS PRODUCTOS');
+    expect(prompt.system).toContain('no mandes el link de un producto salvo que el cliente pida el link');
+    expect(prompt.system).not.toContain('nombralo como figura ahí');
+    // La capa de la empresa es la misma que en v2.
+    expect(prompt.system).toContain('"catalogo":{"activo":true');
   });
 });
 

@@ -6,7 +6,8 @@ import { AI_MAX_OUTPUT_TOKENS, DISCOVERED_NOTES_MAX, MAX_TOOL_CALLS_PER_TURN } f
 import type { LlmRequest, LlmTool } from '../llm/llm-client.js';
 import type { TurnCatalogContext } from '../tools/turn-catalog-context.js';
 import { addUsd, tokensCostUsd } from '../llm/money.js';
-import { buildPrompt, type HistoryMessage } from '../prompts/v2/index.js';
+import { buildPrompt as buildPromptV2 } from '../prompts/v2/index.js';
+import { buildPrompt, type HistoryMessage } from '../prompts/v3/index.js';
 import {
   buildOutputSchema,
   type AgentOutput,
@@ -29,6 +30,8 @@ export interface TurnInput {
   /** Textos del cliente posteriores al último saliente (para el detector de disparadores). */
   burstTexts: string[];
   state: TenantLayerState;
+  /** Solo para las evals: comparar contra la versión anterior del prompt. Producción usa siempre la actual. */
+  promptVersion?: 'v2' | 'v3';
 }
 
 /** Herramientas del catálogo del turno (tarea 007) y lo que van devolviendo. */
@@ -64,7 +67,7 @@ export interface TurnEvaluation {
 export function prepareTurn(input: TurnInput, model: AllowedModel, catalog?: TurnCatalog): PreparedTurn {
   const local = localTime(input.now, input.timezone);
   const isOpen = isOpenAt(input.config.business.service_hours, input.timezone, input.now);
-  const prompt = buildPrompt({
+  const prompt = (input.promptVersion === 'v2' ? buildPromptV2 : buildPrompt)({
     config: input.config,
     local,
     isOpen,

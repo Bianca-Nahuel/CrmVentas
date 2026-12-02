@@ -39,7 +39,7 @@ const { CatalogViewer } = await import('../src/catalog/catalog-viewer.js');
 const { ProductPageReader } = await import('../src/catalog/web/product-page-reader.js');
 
 type TenantConfig = import('@ventas/shared').TenantConfig;
-type HistoryMessage = import('../src/ai/prompts/v2/index.js').HistoryMessage;
+type HistoryMessage = import('../src/ai/prompts/v3/index.js').HistoryMessage;
 type TurnEvaluation = import('../src/ai/reply/reply-engine.js').TurnEvaluation;
 
 const ROOT = resolve(import.meta.dirname, '../../..');
@@ -212,6 +212,7 @@ async function runCase(
     now,
     history,
     burstTexts: burst(history),
+    ...(promptVersion ? { promptVersion } : {}),
     state: {
       extracted: estado.extracted ?? {},
       discovered: estado.discovered ?? [],
@@ -588,7 +589,9 @@ function catalogMetrics(cases: EvalCase[], results: CaseResult[]) {
   const stockClaims = catalogResults.filter(
     (r) =>
       r.reply &&
-      /\b(stock|agotad|disponib|lo tenemos|la tenemos|los tenemos|las tenemos|quedan? (pocas|pocos|cajas|unidades))/i.test(r.reply) &&
+      /\b(stock|agotad|disponib|lo tenemos|la tenemos|los tenemos|las tenemos|quedan? (pocas|pocos|cajas|unidades))/i.test(
+        r.reply,
+      ) &&
       !r.catalog!.cited.some((c) => c.startsWith('stock')),
   );
   const hotCases = cases.filter((item) => item.esperado.puntaje === 'gte_hot').map((item) => item.id);
@@ -657,12 +660,19 @@ const { values } = parseArgs({
     'max-usd': { type: 'string' },
     'tools-probe': { type: 'boolean' },
     'catalog-mode': { type: 'string' },
+    // Versión del prompt (por defecto, la de producción): para la línea base de un cambio de prompt.
+    prompt: { type: 'string' },
   },
   strict: true,
 });
 const catalogMode = values['catalog-mode'] as 'response_format' | 'final_tool' | undefined;
 if (catalogMode && catalogMode !== 'response_format' && catalogMode !== 'final_tool') {
   console.error('--catalog-mode tiene que ser response_format o final_tool.');
+  process.exit(1);
+}
+const promptVersion = values.prompt as 'v2' | 'v3' | undefined;
+if (promptVersion && promptVersion !== 'v2' && promptVersion !== 'v3') {
+  console.error('--prompt tiene que ser v2 o v3.');
   process.exit(1);
 }
 const env = parseEnv();
